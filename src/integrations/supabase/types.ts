@@ -16,6 +16,9 @@ export type Database = {
     Tables: {
       annunci: {
         Row: {
+          paese: string
+          localita: string | null
+          estero: boolean
           area: string
           contratto_al: string | null
           contratto_dal: string | null
@@ -39,6 +42,9 @@ export type Database = {
           tipologia_contratto: string | null
         }
         Insert: {
+          paese?: string
+          localita?: string | null
+          estero?: boolean
           area: string
           contratto_al?: string | null
           contratto_dal?: string | null
@@ -62,6 +68,9 @@ export type Database = {
           tipologia_contratto?: string | null
         }
         Update: {
+          paese?: string
+          localita?: string | null
+          estero?: boolean
           area?: string
           contratto_al?: string | null
           contratto_dal?: string | null
