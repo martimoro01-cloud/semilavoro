@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { SiteLayout } from "@/components/SiteLayout";
-import { areeDiIntervento } from "@/lib/annunci";
+import { areeDiIntervento, paesiEsteri } from "@/lib/annunci";
 import { ArrowLeft, Send, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { AnnuncioRow } from "@/lib/annunci-db";
@@ -38,9 +38,13 @@ const labelClass = "text-sm font-medium";
 const locations: Record<string, string[]> = regioniProvince;
 
 function PubblicaAnnuncio() {
+  const [estero, setEstero] = useState(false);
+  const [paese, setPaese] = useState("");
+  const [localita, setLocalita] = useState("");
   const [regione, setRegione] = useState("");
   const [provincia, setProvincia] = useState("");
   const [tipoOpportunita, setTipoOpportunita] = useState<"operatore" | "volontario">("operatore");
+  const fuoriItalia = tipoOpportunita === 'volontario' && estero;
   const [impegno, setImpegno] = useState("Full-time");
   const [oreSettimanali, setOreSettimanali] = useState("");
   const [durataContratto, setDurataContratto] = useState<"determinato" | "indeterminato">("indeterminato");
@@ -57,6 +61,9 @@ function PubblicaAnnuncio() {
     supabase.from("annunci").select("*").eq("id", id).eq("owner_id", user.id).maybeSingle().then(({ data }) => {
       if (data) {
         setEsistente(data);
+        setEstero(data.estero ?? false);
+        setPaese(data.estero ? data.paese : '');
+        setLocalita(data.localita ?? '');
         setRegione(data.regione);
         setProvincia(data.provincia);
         setImpegno(data.impegno.startsWith("Part-time") ? "Part-time" : "Full-time");
@@ -79,14 +86,19 @@ function PubblicaAnnuncio() {
     const inizio = String(f.get("contratto_dal") || "");
     const fine = String(f.get("contratto_al") || "");
     if (tipoOpportunita === "operatore" && durataContratto === "determinato" && (!inizio || !fine || fine < inizio)) return setErrore("Indica le date di inizio e fine del contratto, con la fine successiva all’inizio.");
+    if (fuoriItalia && (!paesiEsteri.includes(paese) || !localita.trim())) return setErrore("Indica il Paese e la località.");
+    if (!fuoriItalia && !(locations[regione] ?? []).includes(provincia)) return setErrore("Indica regione e provincia.");
     setErrore("");
     setInvio(true);
     const valori = {
       tipo_opportunita: tipoOpportunita,
       servizio: String(f.get("servizio")),
       area: String(f.get("area")),
-      regione,
-      provincia,
+      regione: fuoriItalia ? '' : regione,
+      provincia: fuoriItalia ? '' : provincia,
+      estero: fuoriItalia,
+      paese: fuoriItalia ? paese : 'Italia',
+      localita: fuoriItalia ? localita.trim() : null,
       mansione: tipoOpportunita === "volontario" ? "Attività di volontariato" : String(f.get("mansione")),
       impegno: tipoOpportunita === "volontario" ? "Da concordare" : impegno === "Part-time" ? `Part-time · ${oreSettimanali} ore settimanali` : impegno,
       guadagno_min: tipoOpportunita === "volontario" ? 0 : min,
@@ -146,7 +158,8 @@ function PubblicaAnnuncio() {
               {areeDiIntervento.map((area) => <option key={area.nome}>{area.nome}</option>)}
             </select>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
+          {tipoOpportunita === "volontario" && <fieldset><legend className={labelClass}>Dove si svolge il volontariato? *</legend><div className="mt-2 flex gap-2">{[false,true].map(value => <Button key={String(value)} type="button" variant={estero === value ? "default" : "outline"} aria-pressed={estero === value} onClick={() => setEstero(value)} className="rounded-full">{value ? "Estero" : "Italia"}</Button>)}</div></fieldset>}
+          {fuoriItalia ? <div className="grid gap-5 sm:grid-cols-2"><div><label htmlFor="paese" className={labelClass}>Paese *</label><select id="paese" required className={inputClass} value={paese} onChange={e => setPaese(e.target.value)}><option value="">Scegli il Paese</option>{paesiEsteri.map(nome => <option key={nome}>{nome}</option>)}</select></div><div><label htmlFor="localita" className={labelClass}>Città / Località *</label><input id="localita" required className={inputClass} value={localita} onChange={e => setLocalita(e.target.value)} /></div></div> : <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="regione" className={labelClass}>Regione *</label>
               <select id="regione" required className={inputClass} value={regione} onChange={(event) => { setRegione(event.target.value); setProvincia(""); }}>
@@ -161,7 +174,7 @@ function PubblicaAnnuncio() {
                 {(locations[regione] ?? []).map((name) => <option key={name}>{name}</option>)}
               </select>
             </div>
-          </div>
+          </div>}
           {tipoOpportunita === "volontario" && <div>
             <label htmlFor="descrizione-attivita" className={labelClass}>Descrizione dell’attività e impegno richiesto *</label>
             <textarea id="descrizione-attivita" name="descrizione_attivita" defaultValue={esistente?.tipo_opportunita === "volontario" ? esistente.informazioni : ""} rows={5} required placeholder="Descrivi le attività previste, i giorni, gli orari e la disponibilità richiesta..." className={inputClass} />
