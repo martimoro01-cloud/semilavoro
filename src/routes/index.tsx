@@ -98,13 +98,7 @@ function Index() {
               <span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Opportunità selezionate</span>
               Annunci in primo piano
             </h2>
-            <Link
-              to="/trova-lavoro"
-              className="hidden items-center gap-1 text-sm font-semibold text-muted-foreground decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-foreground sm:inline-flex"
-            >
-              <span className="underline decoration-primary decoration-2 underline-offset-4">Vedi tutti gli annunci</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -144,6 +138,9 @@ function Index() {
                 })()}
               </article>
             ))}
+          </div>
+          <div className="mt-8 flex justify-center">
+            <Link to="/annunci-in-primo-piano" className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Vedi tutti gli annunci in primo piano <ArrowRight className="h-4 w-4"/></Link>
           </div>
         </div>
       </section>
