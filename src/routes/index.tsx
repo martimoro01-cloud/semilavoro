@@ -38,7 +38,7 @@ function Index() {
   return (
     <SiteLayout>
       {/* Hero — editorial composition */}
-      <section className="relative isolate overflow-hidden bg-background">
+      <section className="relative isolate overflow-hidden bg-[#f9e9bd]">
         <div className="mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-center px-6 py-9 text-center sm:px-10 lg:min-h-[calc(100svh-6rem)] lg:py-10">
           <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.9rem,3.7vw,3.4rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-brand-green">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden lg:block" />{" "}
@@ -71,7 +71,7 @@ function Index() {
       </section>
 
       {/* Annunci in primo piano */}
-      <section id="annunci" className="scroll-mt-[5.3125rem] bg-white/75 py-14 sm:scroll-mt-24 md:py-20">
+      <section id="annunci" className="scroll-mt-[5.3125rem] bg-[#dce8d9] py-14 sm:scroll-mt-24 md:py-20">
         <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
           <div className="grid items-center gap-7 md:grid-cols-[1fr_.8fr] md:gap-12">
             <div>
@@ -126,7 +126,7 @@ function Index() {
       </section>
 
       {/* Volontariato */}
-      <section className="bg-brand-green/[0.055] py-14 md:py-24">
+      <section className="bg-[#f9e9bd] py-14 md:py-24">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-9 px-6 sm:px-10 md:grid-cols-[1fr_1fr] md:gap-16">
           <div aria-hidden="true" className="flex min-w-0 items-center justify-center order-2 md:order-1 md:justify-start">
             <img src={volunteerArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[26rem] select-none object-contain" />
@@ -142,7 +142,7 @@ function Index() {
       <Recensioni />
       
       {/* Contatti */}
-      <section id="contatti" className="scroll-mt-[5.3125rem] bg-primary/[0.08] py-14 sm:scroll-mt-24 md:py-20">
+      <section id="contatti" className="scroll-mt-[5.3125rem] bg-[#f9e9bd] py-14 sm:scroll-mt-24 md:py-20">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-9 px-6 sm:px-10 md:grid-cols-[.9fr_1fr] md:gap-16">
           <div aria-hidden="true" className="flex min-w-0 items-center justify-center order-2 md:order-1 md:justify-start">
             <img src={contactArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[26rem] select-none object-contain" />
@@ -199,7 +199,7 @@ function Recensioni() {
     void refetch();
   }
   return (
-    <section id="dicono-di-noi" className="scroll-mt-[5.3125rem] bg-white/75 py-14 sm:scroll-mt-24 md:py-20">
+    <section id="dicono-di-noi" className="scroll-mt-[5.3125rem] bg-[#dce8d9] py-14 sm:scroll-mt-24 md:py-20">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
         <div className="grid items-center gap-7 md:grid-cols-[1fr_.8fr] md:gap-12">
           <div>
