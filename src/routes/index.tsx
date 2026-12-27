@@ -9,7 +9,7 @@ import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
 import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
-import { heroArt, jobsArt, volunteerArt, reviewsArt, contactArt } from "@/assets/home-editorial-art";
+import { heroArt, jobsArt, volunteerArt, reviewsArt, contactArt } from "@/assets/home-illustrations-v2";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,20 +37,15 @@ function Index() {
   const { data: annunciInPrimoPiano = [] } = useQuery({ queryKey: ["annunci", "primo-piano"], queryFn: () => fetchAnnunci({ primoPiano: true }) });
   return (
     <SiteLayout>
-      {/* Hero */}
-      <section className="relative isolate flex min-h-[calc(100svh-5.3125rem)] flex-col overflow-hidden bg-background sm:min-h-[calc(100svh-6rem)]">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div className="absolute -right-9 top-[34%] h-24 w-24 rounded-full bg-primary/[0.07] sm:right-[6%] sm:h-28 sm:w-28" />
-          <div className="absolute inset-x-0 bottom-0 flex justify-center overflow-hidden">
-            <img src={heroArt} alt="" width={1400} height={306} className="block h-auto w-[86%] min-w-[30rem] max-w-[82rem] shrink-0 select-none object-contain object-bottom opacity-80" />
-          </div>
-        </div>
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 pb-[clamp(6.5rem,12vw,10rem)] pt-12 text-center md:pt-14">
-          <h1 className="mx-auto max-w-6xl font-display text-[clamp(1.75rem,3.7vw,3.2rem)] font-medium leading-[1.24] tracking-[-0.025em] text-brand-green">
-            Il punto d'incontro tra chi lavora nel sociale<br className="hidden sm:block" />{" "}
+      {/* Hero — editorial composition */}
+      <section className="relative isolate overflow-hidden bg-background">
+        <div className="mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col justify-center px-6 py-12 sm:px-10 lg:min-h-[calc(100svh-6rem)] lg:py-16">
+          <h1 className="relative z-10 max-w-6xl text-[clamp(2rem,3.7vw,3.4rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-brand-green">
+            Il punto d'incontro tra chi lavora nel sociale<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="mx-auto mt-12 grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 md:gap-6 lg:mt-[clamp(3rem,7vh,4.5rem)]">
+          <div className="mt-8 grid items-center gap-8 lg:mt-5 lg:grid-cols-[1.12fr_1fr] lg:gap-10">
+            <div className="grid w-full max-w-[39rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 lg:gap-4">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
@@ -58,34 +53,44 @@ function Index() {
               <Link
                 key={to}
                 to={to}
-                className="group grid h-[124px] w-full min-w-0 grid-cols-[3rem_minmax(0,1fr)_2rem] items-center gap-3 rounded-[1.75rem] border border-primary/10 bg-primary px-4 text-left font-sans text-lg font-normal leading-tight text-primary-foreground shadow-lg shadow-primary/10 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:h-[136px] md:grid-cols-[3.5rem_minmax(0,1fr)_2.25rem] md:px-5 md:text-xl lg:text-[1.4rem]"
+                className="group grid h-[104px] w-full min-w-0 grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] items-center gap-3 rounded-2xl border border-primary/20 bg-primary px-4 text-left font-sans text-lg font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green md:h-[112px] md:grid-cols-[3.25rem_minmax(0,1fr)_1.5rem] md:px-5 md:text-lg"
               >
                 <span aria-hidden="true" className="grid size-12 place-items-center md:size-14">
                   <img src={icon} alt="" width={128} height={128} className="size-11 object-contain md:size-[3.25rem]" />
                 </span>
                 <span className="min-w-0">{label}</span>
-                <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-primary-foreground/15 transition-transform group-hover:translate-x-1 md:size-9">
+                <span aria-hidden="true" className="grid size-6 place-items-center transition-transform group-hover:translate-x-1">
                   <ArrowRight className="size-5" strokeWidth={1.75} />
                 </span>
               </Link>
             ))}
+
+            </div>
+            <div aria-hidden="true" className="pointer-events-none flex justify-center lg:justify-end">
+              <img src={heroArt} alt="" className="h-auto w-full max-w-[29rem] object-contain" />
+            </div>
           </div>
         </div>
       </section>
 
       {/* Annunci in primo piano */}
-      <section id="annunci" className="flex min-h-[calc(100svh-5.3125rem)] flex-col justify-start sm:min-h-[calc(100svh-6rem)] scroll-mt-[5.3125rem] bg-muted/30 pb-8 pt-12 sm:scroll-mt-24 md:pb-10 md:pt-14">
-        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-6">
-          <h2 className="text-center text-4xl font-bold md:text-5xl">
-            <span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Opportunità selezionate</span>
-            Annunci in primo piano
-          </h2>
-
-          <div className="mt-8 grid w-full gap-6 md:grid-cols-3">
+      <section id="annunci" className="scroll-mt-[5.3125rem] bg-white/75 py-14 sm:scroll-mt-24 md:py-20">
+        <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
+          <div className="grid items-center gap-7 md:grid-cols-[1fr_.8fr] md:gap-12">
+            <div>
+              <h2 className="text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-brand-green">Annunci in primo piano</h2>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">Scopri le opportunità di lavoro nel settore educativo e sociale.</p>
+              <Link to="/annunci-in-primo-piano" className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-green px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-brand-green/90">Vedi tutti gli annunci in primo piano <ArrowRight className="h-4 w-4"/></Link>
+            </div>
+            <div aria-hidden="true" className="flex min-w-0 items-center justify-center md:justify-end">
+            <img src={jobsArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[26rem] select-none object-contain" />
+          </div>
+          </div>
+          <div className="mt-9 grid w-full gap-5 md:grid-cols-2 lg:grid-cols-3">
             {annunciInPrimoPiano.map((annuncio) => (
               <article
                 key={annuncio.id}
-                className="group flex flex-col rounded-[2rem] border border-border bg-card p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10"
+                className="group flex flex-col rounded-2xl border border-border/75 bg-background p-6 transition-all hover:-translate-y-1 hover:shadow-md"
               >
                 <span className="inline-flex w-fit rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary-foreground">
                   {annuncio.area}
@@ -93,19 +98,19 @@ function Index() {
                 <h3 className="mt-4 flex-1 text-xl font-bold leading-snug">
                   {annuncio.titolo}
                 </h3>
-                <div className="mt-5 flex items-center gap-4 text-sm text-muted-foreground">
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 text-primary" />
+                    <MapPin className="h-4 w-4 text-brand-green" />
                     {annuncio.sede}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Clock className="h-4 w-4 text-primary" />
+                    <Clock className="h-4 w-4 text-brand-green" />
                     {annuncio.orario}
                   </span>
                 </div>
                 {(() => {
                   const area = areeDiIntervento.find(a => a.nome === annuncio.area);
-                  const className = "mt-6 flex h-9 w-9 items-center justify-center self-end rounded-full bg-primary/15 text-primary transition-transform group-hover:translate-x-1";
+                  const className = "mt-6 flex h-9 w-9 items-center justify-center self-end rounded-full bg-primary/15 text-brand-green transition-transform group-hover:translate-x-1";
                   return area ? (
                     <Link to="/trova-lavoro/$area" params={{ area: area.slug }} hash={`annuncio-${annuncio.id}`} aria-label={`Visualizza annuncio: ${annuncio.titolo}`} className={className}>
                       <ArrowRight className="h-4 w-4" />
@@ -118,25 +123,21 @@ function Index() {
                 })()}
               </article>
             ))}
-          </div>
-          <div className="mt-8 flex justify-center">
-            <Link to="/annunci-in-primo-piano" className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Vedi tutti gli annunci in primo piano <ArrowRight className="h-4 w-4"/></Link>
-          </div>
-          <div aria-hidden="true" className="mt-auto flex w-full justify-center pt-10">
-            <img src={jobsArt} alt="" width={480} height={356} loading="lazy" decoding="async" className="w-full max-w-[21rem] object-contain sm:max-w-[26rem] lg:max-w-[31rem]" />
+
           </div>
         </div>
       </section>
 
-      {/* Concorsi e bandi */}
-      <section className="flex min-h-[calc(100svh-5.3125rem)] flex-col justify-start sm:min-h-[calc(100svh-6rem)] border-t border-border bg-primary/[0.06] pb-8 pt-12 md:pb-10 md:pt-14">
-        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-6 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Non solo annunci di lavoro</p>
-          <h2 className="mt-3 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">Nuove opportunità. <span className="font-display italic text-primary">Nuove strade.</span></h2>
-          <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">Scopri le opportunità di volontariato nel terzo settore e metti la tua motivazione al servizio della comunità.</p>
-          <Link to="/volontariato" className="mt-8 inline-flex items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground transition-transform hover:-translate-y-1"><HeartHandshake className="h-5 w-5" /> Esplora il volontariato <ArrowRight className="h-5 w-5" /></Link>
-          <div aria-hidden="true" className="mt-auto flex w-full justify-center pt-10">
-            <img src={volunteerArt} alt="" width={480} height={356} loading="lazy" decoding="async" className="w-full max-w-[21rem] object-contain sm:max-w-[26rem] lg:max-w-[31rem]" />
+      {/* Volontariato */}
+      <section className="bg-brand-green/[0.055] py-14 md:py-24">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-9 px-6 sm:px-10 md:grid-cols-[1fr_1fr] md:gap-16">
+          <div aria-hidden="true" className="flex min-w-0 items-center justify-center order-2 md:order-1 md:justify-start">
+            <img src={volunteerArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[26rem] select-none object-contain" />
+          </div>
+          <div className="order-1 md:order-2">
+            <h2 className="max-w-xl text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-brand-green">Nuove opportunità.<br className="hidden md:block"/> Nuove strade.</h2>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">Scopri le opportunità di volontariato nel terzo settore e metti la tua motivazione al servizio della comunità.</p>
+            <Link to="/volontariato" className="mt-7 inline-flex items-center justify-center gap-3 rounded-full bg-brand-green px-6 py-4 font-medium text-white transition-colors hover:bg-brand-green/90"><HeartHandshake className="h-5 w-5" /> Esplora il volontariato <ArrowRight className="h-5 w-5" /></Link>
           </div>
         </div>
       </section>
@@ -144,24 +145,18 @@ function Index() {
       <Recensioni />
       
       {/* Contatti */}
-      <section id="contatti" className="flex min-h-[calc(100svh-5.3125rem)] flex-col justify-start sm:min-h-[calc(100svh-6rem)] scroll-mt-[5.3125rem] border-t border-border bg-muted/30 pb-8 pt-12 sm:scroll-mt-24 md:pb-10 md:pt-14">
-        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-6">
-          <h2 className="text-center text-4xl font-bold md:text-5xl"><span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Restiamo in contatto</span>Contatti</h2>
-          <div className="mt-8 w-full max-w-xl rounded-3xl border border-border bg-card p-7 text-center">
-            <h3 className="text-xl font-bold">Hai domande?</h3>
-            <p className="mt-2 text-muted-foreground">
-              Scrivici per informazioni, supporto o segnalazioni.
-            </p>
-            <a
-              href="mailto:info@semilavoro.it"
-              className="mt-5 inline-flex items-center gap-2 font-semibold text-primary underline"
-            >
-              <Mail className="h-4 w-4" />
-              info@semilavoro.it
-            </a>
+      <section id="contatti" className="scroll-mt-[5.3125rem] bg-primary/[0.08] py-14 sm:scroll-mt-24 md:py-20">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-9 px-6 sm:px-10 md:grid-cols-[.9fr_1fr] md:gap-16">
+          <div aria-hidden="true" className="flex min-w-0 items-center justify-center order-2 md:order-1 md:justify-start">
+            <img src={contactArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[26rem] select-none object-contain" />
           </div>
-          <div aria-hidden="true" className="mt-auto flex w-full justify-center pt-10">
-            <img src={contactArt} alt="" width={480} height={356} loading="lazy" decoding="async" className="w-full max-w-[21rem] object-contain sm:max-w-[26rem] lg:max-w-[31rem]" />
+          <div className="order-1 md:order-2">
+            <h2 className="text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-brand-green">Contatti</h2>
+            <h3 className="mt-5 text-xl font-medium">Hai domande?</h3>
+            <p className="mt-2 text-base leading-relaxed text-muted-foreground md:text-lg">Scrivici per informazioni, supporto o segnalazioni.</p>
+            <a href="mailto:info@semilavoro.it" className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-green px-6 py-3.5 font-medium text-white transition-colors hover:bg-brand-green/90">
+              <Mail className="h-4 w-4" /> info@semilavoro.it
+            </a>
           </div>
         </div>
       </section>
@@ -207,14 +202,21 @@ function Recensioni() {
     void refetch();
   }
   return (
-    <section id="dicono-di-noi" className="flex min-h-[calc(100svh-5.3125rem)] flex-col justify-start sm:min-h-[calc(100svh-6rem)] scroll-mt-[5.3125rem] border-t border-border bg-background pb-8 pt-12 sm:scroll-mt-24 md:pb-10 md:pt-14">
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-6">
-        <div className="text-center">
-          <span className="mb-3 block text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Le esperienze della comunità</span>
-          <h2 className="text-4xl font-bold md:text-5xl">Le vostre recensioni</h2>
-          <p className="mt-3 max-w-2xl text-muted-foreground">Racconta la tua esperienza con SEMI. Le recensioni vengono pubblicate subito dopo l’invio.</p>
+    <section id="dicono-di-noi" className="scroll-mt-[5.3125rem] bg-white/75 py-14 sm:scroll-mt-24 md:py-20">
+      <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
+        <div className="grid items-center gap-7 md:grid-cols-[1fr_.8fr] md:gap-12">
+          <div>
+            <h2 className="text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-brand-green">Le vostre recensioni</h2>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">Racconta la tua esperienza con SEMI. Le recensioni vengono pubblicate subito dopo l’invio.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Button className="h-auto rounded-full bg-brand-green px-6 py-3.5 font-medium text-white hover:bg-brand-green/90" onClick={() => setAperto(v => !v)}>{aperto ? "Chiudi" : "Scrivi una recensione"}</Button>
+              <Link to="/recensioni" className="inline-flex items-center gap-2 rounded-full border border-brand-green px-5 py-3 text-sm font-medium text-brand-green transition-colors hover:bg-brand-green/5">Leggi tutte le recensioni <ArrowRight className="h-4 w-4"/></Link>
+            </div>
+          </div>
+          <div aria-hidden="true" className="flex min-w-0 items-center justify-center md:justify-end">
+            <img src={reviewsArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[26rem] select-none object-contain" />
+          </div>
         </div>
-        <Button className="mt-6 rounded-full" onClick={() => setAperto(v => !v)}>{aperto ? "Chiudi" : "Scrivi una recensione"}</Button>
         {messaggio && <p role="status" className="mt-5 rounded-xl border border-border p-4 text-sm">{messaggio}</p>}
         {aperto && (
           <div className="mt-8 w-full max-w-2xl rounded-3xl border border-border bg-muted/30 p-6 sm:p-8">
@@ -232,18 +234,12 @@ function Recensioni() {
         {isError && <p className="mt-8 text-sm text-muted-foreground">Le recensioni non sono ancora disponibili.</p>}
         {!isError && recensioni.length === 0 && <div className="mt-9 rounded-3xl border border-dashed border-border p-8 text-center text-muted-foreground">Non ci sono ancora recensioni pubblicate. La tua potrebbe essere la prima!</div>}
         <div className="mt-9 grid w-full gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {recensioni.map(r => <article key={r.id} className="flex flex-col rounded-3xl border border-border bg-card p-7 shadow-sm">
+          {recensioni.map(r => <article key={r.id} className="flex flex-col rounded-2xl border border-border/75 bg-background p-6">
             <div className="flex gap-1" aria-label={`${r.valutazione} stelle su 5`}>{[1,2,3,4,5].map(n => <Star key={n} className={`h-4 w-4 ${n <= r.valutazione ? "fill-primary text-primary" : "text-muted-foreground/30"}`} />)}</div>
             <p className="mt-5 flex-1 whitespace-pre-line leading-relaxed text-foreground">{r.testo}</p>
             <div className="mt-6 border-t border-border pt-4"><p className="font-semibold">{r.nome}</p><p className="text-xs text-muted-foreground">{r.ruolo === "servizio" ? "Servizio educativo" : "Educatore / operatore"}</p></div>
           </article>)}
         </div>
-        <div className="mt-8 flex justify-center">
-          <Link to="/recensioni" className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Leggi tutte le recensioni <ArrowRight className="h-4 w-4"/></Link>
-        </div>
-        <div aria-hidden="true" className="mt-auto flex w-full justify-center pt-10">
-            <img src={reviewsArt} alt="" width={480} height={356} loading="lazy" decoding="async" className="w-full max-w-[21rem] object-contain sm:max-w-[26rem] lg:max-w-[31rem]" />
-          </div>
       </div>
     </section>
   );
