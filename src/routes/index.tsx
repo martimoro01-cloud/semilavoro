@@ -64,12 +64,12 @@ function Index() {
               </Link>
             ))}
           </div>
-          <div aria-hidden="true" className="pointer-events-none relative mx-auto mt-5 grid w-full max-w-6xl grid-cols-2 items-end gap-3 sm:gap-6 xl:mt-4">
+          <div aria-hidden="true" className="pointer-events-none relative mx-auto mt-5 grid w-full max-w-6xl grid-cols-[.8fr_1.2fr] items-end gap-3 sm:grid-cols-2 sm:gap-6 xl:mt-4">
             <div className="flex min-w-0 items-end justify-center xl:-mt-[7rem] xl:justify-start">
               <img src={heroWomenArt} alt="" className="h-auto max-h-[clamp(13rem,43svh,24rem)] w-full max-w-[19rem] select-none object-contain object-bottom xl:max-h-[25rem] xl:max-w-[16rem]" />
             </div>
-            <div className="flex min-w-0 items-end justify-center">
-              <img src={heroSeatedArt} alt="" className="h-auto max-h-[clamp(10rem,35svh,19rem)] w-full max-w-[23rem] select-none object-contain object-bottom" />
+            <div className="flex min-w-0 items-end justify-end">
+              <img src={heroSeatedArt} alt="" className="h-auto max-h-[clamp(12rem,44svh,25rem)] w-full max-w-[34rem] select-none object-contain object-right-bottom" />
             </div>
           </div>
         </div>
