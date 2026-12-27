@@ -9,7 +9,7 @@ import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
 import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
-import { heroWomenArt, heroSeatedArt, jobsArt, volunteerArt, reviewsArt, contactArt } from "@/assets/home-illustrations-v2";
+import { heroBuildingsArt, heroGroupArt, jobsArt, volunteerArt, reviewsArt, contactArt } from "@/assets/home-illustrations-v2";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -64,12 +64,12 @@ function Index() {
               </Link>
             ))}
           </div>
-          <div aria-hidden="true" className="pointer-events-none relative mx-auto mt-5 grid w-full max-w-6xl grid-cols-[.8fr_1.2fr] items-end gap-3 sm:grid-cols-2 sm:gap-6 xl:mt-4">
-            <div className="flex min-w-0 items-end justify-center xl:-mt-[7rem] xl:justify-start">
-              <img src={heroWomenArt} alt="" className="h-auto max-h-[clamp(13rem,43svh,24rem)] w-full max-w-[19rem] select-none object-contain object-bottom xl:max-h-[25rem] xl:max-w-[16rem]" />
+          <div aria-hidden="true" className="pointer-events-none relative z-0 mx-auto mt-5 grid w-full max-w-7xl grid-cols-2 items-end gap-3 sm:gap-6 lg:-mt-6 lg:gap-10">
+            <div className="flex min-w-0 items-end justify-start">
+              <img src={heroBuildingsArt} alt="" className="h-auto max-h-[clamp(10rem,43svh,25rem)] w-full max-w-[35rem] select-none object-contain object-left-bottom" />
             </div>
             <div className="flex min-w-0 items-end justify-end">
-              <img src={heroSeatedArt} alt="" className="h-auto max-h-[clamp(12rem,44svh,25rem)] w-full max-w-[34rem] select-none object-contain object-right-bottom" />
+              <img src={heroGroupArt} alt="" className="h-auto max-h-[clamp(12rem,46svh,26rem)] w-full max-w-[35rem] select-none object-contain object-right-bottom" />
             </div>
           </div>
         </div>
