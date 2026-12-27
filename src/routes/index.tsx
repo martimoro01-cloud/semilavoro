@@ -50,8 +50,9 @@ function Index() {
           />
         </div>
         <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-12 text-center md:pb-24 md:pt-16">
-          <h1 className="mx-auto max-w-[46rem] text-balance font-display text-[clamp(1.75rem,4.2vw,2.875rem)] font-medium leading-[1.24] tracking-[-0.025em] text-foreground">
-            Il punto d'incontro tra chi lavora nel sociale e chi sta cercando proprio te.
+          <h1 className="mx-auto max-w-[60rem] font-display text-[clamp(1.625rem,3.8vw,2.65rem)] font-medium leading-[1.24] tracking-[-0.025em] text-brand-green">
+            Il punto d'incontro tra chi lavora nel sociale<br className="hidden sm:block" />{" "}
+            e chi sta cercando proprio te.
           </h1>
           <div className="mx-auto mt-16 grid w-full max-w-3xl md:mt-20 grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
             {([
