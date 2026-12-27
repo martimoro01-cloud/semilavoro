@@ -81,7 +81,7 @@ function Index() {
               <Link to="/annunci-in-primo-piano" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#53634d] px-6 py-3.5 text-sm font-medium text-[#f9e9bd] transition-colors hover:bg-[#53634d]/90">Vedi tutti gli annunci in primo piano <ArrowRight className="h-4 w-4"/></Link>
             </div>
             <div aria-hidden="true" className="flex min-w-0 items-center justify-center md:justify-end">
-            <img src={jobsArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[26rem] select-none object-contain" />
+            <img src={jobsArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
           </div>
           </div>
           <div className="mt-9 grid w-full gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -131,7 +131,7 @@ function Index() {
       <section className="bg-[#f9e9bd] py-16 md:py-24">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-9 px-6 sm:px-10 md:grid-cols-[1fr_1fr] md:gap-16">
           <div aria-hidden="true" className="flex min-w-0 items-center justify-center order-2 md:order-1 md:justify-start">
-            <img src={volunteerArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[26rem] select-none object-contain" />
+            <img src={volunteerArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
           </div>
           <div className="order-1 md:order-2">
             <h2 className="max-w-xl text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Nuove opportunità.<br className="hidden md:block"/> Nuove strade.</h2>
@@ -150,7 +150,7 @@ function Index() {
       <section id="contatti" className="scroll-mt-[5.3125rem] bg-[#f9e9bd] py-16 sm:scroll-mt-24 md:py-24">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-9 px-6 sm:px-10 md:grid-cols-[.9fr_1fr] md:gap-16">
           <div aria-hidden="true" className="flex min-w-0 items-center justify-center order-2 md:order-1 md:justify-start">
-            <img src={contactArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[26rem] select-none object-contain" />
+            <img src={contactArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
           </div>
           <div className="order-1 md:order-2">
             <h2 className="text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Contatti</h2>
@@ -216,7 +216,7 @@ function Recensioni() {
             </div>
           </div>
           <div aria-hidden="true" className="flex min-w-0 items-center justify-center md:justify-end">
-            <img src={reviewsArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[26rem] select-none object-contain" />
+            <img src={reviewsArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
           </div>
         </div>
         {messaggio && <p role="status" className="mt-5 rounded-xl border border-[#53634d]/30 p-4 text-sm">{messaggio}</p>}
