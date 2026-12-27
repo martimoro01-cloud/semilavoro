@@ -38,7 +38,7 @@ function Index() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="flex min-h-[calc(100svh-5.3125rem)] flex-col border-b border-brand-green/30 bg-background sm:min-h-[calc(100svh-6rem)]">
+      <section className="flex min-h-[calc(100svh-5.3125rem)] flex-col bg-background sm:min-h-[calc(100svh-6rem)]">
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 py-8 text-center md:py-8">
           <h1 className="mx-auto max-w-[60rem] font-display text-[clamp(1.625rem,3.8vw,2.65rem)] font-medium leading-[1.24] tracking-[-0.025em] text-brand-green">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden sm:block" />{" "}
@@ -65,8 +65,8 @@ function Index() {
             ))}
           </div>
         </div>
-        <div aria-hidden="true" className="pointer-events-none mx-auto w-full max-w-6xl shrink-0 overflow-hidden">
-          <img src={heroArt} alt="" width={1200} height={262} className="block h-auto max-h-[clamp(5.5rem,23vh,13rem)] w-full select-none object-contain object-bottom" />
+        <div aria-hidden="true" className="pointer-events-none flex w-full shrink-0 justify-center overflow-hidden">
+          <img src={heroArt} alt="" width={1200} height={262} className="block h-auto w-full min-w-[34rem] max-w-none shrink-0 select-none object-contain object-bottom" />
         </div>
       </section>
 
