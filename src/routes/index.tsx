@@ -9,6 +9,7 @@ import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
 import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
+import { heroBackground } from "@/assets/hero-background";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,20 +39,20 @@ function Index() {
     <SiteLayout>
       {/* Hero */}
       <section className="relative overflow-hidden bg-background">
-        {/* Motivo grafico astratto: archi e trame, anziché illustrazioni botaniche */}
+        {/* Illustrazione decorativa: educazione, dialogo e cooperazione */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -left-48 top-12 h-[540px] w-[540px] rounded-full border-[70px] border-[#B8D7A8]/40" />
-          <div className="absolute -right-56 -top-48 h-[680px] w-[680px] rounded-full border-[90px] border-[#E3AD57]/[0.16]" />
+          <img
+            src={heroBackground}
+            alt=""
+            width={1800}
+            height={600}
+            className="absolute bottom-0 left-0 h-auto w-full max-w-none select-none opacity-45 md:opacity-60"
+          />
         </div>
         <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-12 text-center md:pb-24 md:pt-16">
-          <h1 className="max-w-full font-display text-[clamp(1.625rem,6.6vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.025em] sm:text-[2.125rem] md:text-[2.625rem] lg:text-[3.25rem] xl:text-[3.5rem]">
-            Il lavoro educativo<br />
-            cresce qui
+          <h1 className="mx-auto max-w-[46rem] text-balance font-display text-[clamp(1.75rem,4.2vw,2.875rem)] font-medium leading-[1.24] tracking-[-0.025em] text-foreground">
+            Il punto d'incontro tra chi lavora nel sociale e chi sta cercando proprio te.
           </h1>
-          <p className="mx-auto mt-5 max-w-4xl text-pretty font-sans text-[15px] leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-            Il punto d'incontro tra chi lavora nel sociale e chi sta cercando
-            proprio te.
-          </p>
           <div className="mx-auto mt-16 grid w-full max-w-3xl md:mt-20 grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
