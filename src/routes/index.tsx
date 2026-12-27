@@ -39,12 +39,12 @@ function Index() {
     <SiteLayout>
       {/* Hero — editorial composition */}
       <section className="relative isolate overflow-hidden bg-[#f9e9bd]">
-        <div className="mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-start px-6 pt-8 pb-9 text-center sm:px-10 sm:pt-10 lg:min-h-[calc(100svh-6rem)] lg:pt-12 lg:pb-10">
+        <div className="mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-start px-6 pt-[clamp(2rem,4.5svh,3rem)] pb-[clamp(2rem,6svh,4rem)] text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
           <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.65rem,3vw,2.7rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-[#53634d]">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="relative z-20 mx-auto mt-8 grid w-full max-w-[41rem] grid-cols-2 items-center gap-x-3 sm:gap-x-5 md:mt-10">
+          <div className="relative z-20 mx-auto mt-[clamp(2rem,6svh,4rem)] grid w-full max-w-[41rem] grid-cols-2 items-center gap-x-3 sm:gap-x-5">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
@@ -64,11 +64,11 @@ function Index() {
               </Link>
             ))}
           </div>
-          <div aria-hidden="true" className="pointer-events-none relative z-0 -mx-4 mt-4 flex w-[calc(100%+2rem)] max-w-7xl flex-1 items-center justify-center sm:mx-auto sm:w-full lg:mt-4">
+          <div aria-hidden="true" className="pointer-events-none relative z-0 -mx-4 mt-[clamp(1.5rem,4svh,3rem)] flex w-[calc(100%+2rem)] max-w-7xl flex-1 items-center justify-center sm:mx-auto sm:w-full">
             <img src={heroBridgeArt} alt="" className="h-auto max-h-[clamp(14rem,46svh,28rem)] w-full select-none object-contain object-bottom" />
           </div>
         </div>
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 mx-auto h-[3px] w-16 rounded-full bg-[#53634d]" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px w-full bg-[#53634d]" />
       </section>
 
       {/* Annunci in primo piano */}
@@ -125,7 +125,7 @@ function Index() {
           </div>
         </div>
       </section>
-      <div aria-hidden="true" className="mx-auto h-[3px] w-16 rounded-full bg-[#53634d]" />
+      <div aria-hidden="true" className="h-px w-full bg-[#53634d]" />
 
       {/* Volontariato */}
       <section className="bg-[#f9e9bd] py-16 md:py-24">
@@ -140,11 +140,11 @@ function Index() {
           </div>
         </div>
       </section>
-      <div aria-hidden="true" className="mx-auto h-[3px] w-16 rounded-full bg-[#53634d]" />
+      <div aria-hidden="true" className="h-px w-full bg-[#53634d]" />
 
       {/* Recensioni della comunità, pubblicate immediatamente */}
       <Recensioni />
-      <div aria-hidden="true" className="mx-auto h-[3px] w-16 rounded-full bg-[#53634d]" />
+      <div aria-hidden="true" className="h-px w-full bg-[#53634d]" />
 
       {/* Contatti */}
       <section id="contatti" className="scroll-mt-[5.3125rem] bg-[#f9e9bd] py-16 sm:scroll-mt-24 md:py-24">
