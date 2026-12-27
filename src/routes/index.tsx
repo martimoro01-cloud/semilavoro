@@ -40,7 +40,7 @@ function Index() {
       {/* Hero — editorial composition */}
       <section className="relative isolate overflow-hidden bg-[#f9e9bd]">
         <div className="mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-start px-6 pt-[clamp(2rem,4.5svh,3rem)] pb-[clamp(2rem,6svh,4rem)] text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
-          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.65rem,3vw,2.7rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-[#53634d]">
+          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.55rem,2.65vw,2.5rem)] font-semibold uppercase leading-[1.13] tracking-[-0.035em] text-[#53634d]">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
