@@ -40,11 +40,11 @@ function Index() {
       {/* Hero — editorial composition */}
       <section className="relative isolate overflow-hidden bg-[#f9e9bd]">
         <div className="mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-start px-6 pt-[clamp(2rem,4.5svh,3rem)] pb-[clamp(2rem,6svh,4rem)] text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
-          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.65rem,3vw,2.7rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-[#53634d]">
+          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.55rem,2.65vw,2.5rem)] font-semibold uppercase leading-[1.13] tracking-[-0.035em] text-[#53634d]">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="relative z-20 mx-auto mt-[clamp(2rem,6svh,4rem)] grid w-full max-w-[41rem] grid-cols-2 items-center gap-x-3 sm:gap-x-5">
+          <div className="relative z-20 mx-auto mt-[clamp(2.75rem,8svh,5rem)] grid w-full max-w-[41rem] grid-cols-2 items-center gap-x-3 sm:gap-x-5">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
@@ -64,7 +64,7 @@ function Index() {
               </Link>
             ))}
           </div>
-          <div aria-hidden="true" className="pointer-events-none relative z-0 -mx-4 mt-[clamp(1.5rem,4svh,3rem)] flex w-[calc(100%+2rem)] max-w-7xl flex-1 items-center justify-center sm:mx-auto sm:w-full">
+          <div aria-hidden="true" className="pointer-events-none relative z-0 -mx-4 mt-[clamp(0.75rem,2svh,1.5rem)] flex w-[calc(100%+2rem)] max-w-7xl flex-1 items-center justify-center sm:mx-auto sm:w-full">
             <img src={heroBridgeArt} alt="" className="h-auto max-h-[clamp(14rem,46svh,28rem)] w-full select-none object-contain object-bottom" />
           </div>
         </div>
