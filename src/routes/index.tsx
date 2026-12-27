@@ -40,11 +40,11 @@ function Index() {
       {/* Hero — editorial composition */}
       <section className="relative isolate overflow-hidden bg-[#f9e9bd]">
         <div className="mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-center px-6 py-9 text-center sm:px-10 lg:min-h-[calc(100svh-6rem)] lg:py-10">
-          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.9rem,3.7vw,3.4rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-brand-green">
+          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.65rem,3vw,2.7rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-brand-green">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="relative z-10 mx-auto mt-8 grid w-full max-w-[43rem] grid-cols-2 items-center gap-x-3 gap-y-6 sm:gap-x-5 md:mt-10 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_minmax(0,1.85fr)_minmax(0,1fr)] lg:gap-4 xl:gap-6">
+          <div className="relative z-10 mx-auto mt-8 grid w-full max-w-[43rem] grid-cols-2 items-center gap-x-3 gap-y-6 sm:gap-x-5 md:mt-10 lg:gap-x-5 lg:gap-y-6">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
@@ -52,7 +52,7 @@ function Index() {
               <Link
                 key={to}
                 to={to}
-                className={`group flex h-[112px] w-full min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary px-2 text-center font-sans text-base font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green sm:grid sm:grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] sm:gap-2 sm:px-4 sm:text-left sm:text-lg lg:grid-cols-[2.5rem_minmax(0,1fr)_1.25rem] lg:gap-2 lg:px-3 xl:grid-cols-[3.25rem_minmax(0,1fr)_1.5rem] xl:gap-3 xl:px-5 ${to === "/pubblica-annuncio" ? "order-1" : "order-2 lg:order-3"}`}
+                className={`group flex h-[112px] w-full min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary px-2 text-center font-sans text-base font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green sm:grid sm:grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] sm:gap-2 sm:px-4 sm:text-left sm:text-lg lg:grid-cols-[2.5rem_minmax(0,1fr)_1.25rem] lg:gap-2 lg:px-3 xl:grid-cols-[3.25rem_minmax(0,1fr)_1.5rem] xl:gap-3 xl:px-5 ${to === "/pubblica-annuncio" ? "order-1" : "order-2"}`}
               >
                 <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center sm:size-11 xl:size-14">
                   <img src={icon} alt="" width={128} height={128} className="size-10 object-contain xl:size-[3.25rem]" />
@@ -63,8 +63,8 @@ function Index() {
                 </span>
               </Link>
             ))}
-            <div aria-hidden="true" className="pointer-events-none order-3 col-span-2 flex w-full min-w-0 justify-center lg:order-2 lg:col-span-1">
-              <img src={heroArt} alt="" className="h-auto max-h-[clamp(16rem,54svh,31rem)] w-full max-w-[38rem] select-none object-contain" />
+            <div aria-hidden="true" className="pointer-events-none order-3 col-span-2 flex w-full min-w-0 justify-center">
+              <img src={heroArt} alt="" className="h-auto max-h-[clamp(13rem,42svh,24rem)] w-full max-w-[38rem] select-none object-contain" />
             </div>
           </div>
         </div>
