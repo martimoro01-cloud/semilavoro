@@ -60,29 +60,29 @@ function Index() {
             Il punto d'incontro tra chi lavora nel sociale e chi sta cercando
             proprio te.
           </p>
-          <div className="mx-auto mt-10 grid w-full max-w-3xl gap-4 sm:grid-cols-2 md:gap-6">
+          <div className="mx-auto mt-10 grid w-full max-w-3xl auto-rows-fr gap-4 sm:grid-cols-2 md:gap-6">
             <Link
               to="/pubblica-annuncio"
-              className="group flex min-h-28 items-center justify-between gap-4 rounded-[1.75rem] border border-primary/10 bg-primary px-7 py-7 text-left text-base font-semibold text-primary-foreground shadow-xl shadow-primary/10 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/15 sm:px-8"
+              className="group flex min-h-28 w-full items-center justify-between gap-3 rounded-[1.75rem] border border-primary/10 bg-primary px-4 py-6 text-left text-lg font-bold leading-tight text-primary-foreground shadow-xl shadow-primary/10 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:px-5 md:text-xl lg:px-7 lg:text-2xl"
             >
-              <span className="flex items-center gap-3">
-                <Megaphone className="h-5 w-5" />
+              <span className="flex min-w-0 items-center gap-3">
+                <Megaphone aria-hidden="true" className="h-7 w-7 shrink-0 md:h-8 md:w-8" />
                 Pubblica annuncio
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-foreground/20 transition-transform group-hover:translate-x-1">
-                <ArrowRight className="h-4 w-4" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-foreground/20 transition-transform group-hover:translate-x-1">
+                <ArrowRight aria-hidden="true" className="h-5 w-5" />
               </span>
             </Link>
             <Link
               to="/trova-lavoro"
-              className="group flex min-h-24 items-center justify-between gap-4 rounded-2xl bg-primary px-6 py-6 text-left text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/20 sm:px-7"
+              className="group flex min-h-28 w-full items-center justify-between gap-3 rounded-[1.75rem] border border-primary/10 bg-primary px-4 py-6 text-left text-lg font-bold leading-tight text-primary-foreground shadow-xl shadow-primary/10 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:px-5 md:text-xl lg:px-7 lg:text-2xl"
             >
-              <span className="flex items-center gap-3">
-                <Search className="h-5 w-5" />
+              <span className="flex min-w-0 items-center gap-3">
+                <Search aria-hidden="true" className="h-7 w-7 shrink-0 md:h-8 md:w-8" />
                 Trova lavoro
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-foreground/20 transition-transform group-hover:translate-x-1">
-                <ArrowRight className="h-4 w-4" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-foreground/20 transition-transform group-hover:translate-x-1">
+                <ArrowRight aria-hidden="true" className="h-5 w-5" />
               </span>
             </Link>
           </div>
