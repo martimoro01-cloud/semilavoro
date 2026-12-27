@@ -40,9 +40,9 @@ function RecensioniPage() {
     </div>
     {isLoading ? <p className="mt-8 text-muted-foreground">Caricamento recensioni...</p> : isError ? <p role="alert" className="mt-8 text-destructive">Impossibile caricare le recensioni. Riprova.</p> : filtrate.length===0 ? <p className="mt-8 text-muted-foreground">Nessuna recensione corrispondente.</p> : <div className="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtrate.map(r => <article key={r.id} className="flex flex-col rounded-3xl border border-border bg-card p-7 shadow-sm">
-            <div className="flex gap-1" aria-label={`${r.valutazione} stelle su 5`}>{[1,2,3,4,5].map(n => <Star key={n} className={`h-4 w-4 ${n <= r.valutazione ? "fill-[#956214] text-[#956214]" : "text-[#956214]/35"}`} />)}</div>
+            <div className="flex gap-1" aria-label={`${r.valutazione} stelle su 5`}>{[1,2,3,4,5].map(n => <Star key={n} className={`h-4 w-4 ${n <= r.valutazione ? "fill-primary text-primary" : "text-primary/35"}`} />)}</div>
             <p className="mt-5 flex-1 whitespace-pre-line leading-relaxed text-foreground">{r.testo}</p>
-            <div className="mt-6 border-t border-border pt-4"><p className="font-semibold text-[#956214]">{r.nome}</p><p className="text-xs text-muted-foreground">{r.ruolo === "servizio" ? "Servizio educativo" : "Educatore / operatore"}</p></div>
+            <div className="mt-6 border-t border-border pt-4"><p className="font-semibold text-primary">{r.nome}</p><p className="text-xs text-muted-foreground">{r.ruolo === "servizio" ? "Servizio educativo" : "Educatore / operatore"}</p></div>
           </article>)}
     </div>}
   </section></SiteLayout>;
