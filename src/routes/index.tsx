@@ -40,7 +40,6 @@ function Index() {
       {/* Hero */}
       <section className="relative isolate flex min-h-[calc(100svh-5.3125rem)] flex-col overflow-hidden bg-background sm:min-h-[calc(100svh-6rem)]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div className="absolute -left-8 top-[18%] h-28 w-20 rounded-t-full border-[12px] border-brand-green/[0.07] sm:left-[5%] sm:h-36 sm:w-24" />
           <div className="absolute -right-9 top-[34%] h-24 w-24 rounded-full bg-primary/[0.07] sm:right-[6%] sm:h-28 sm:w-28" />
           <div className="absolute inset-x-0 bottom-0 flex justify-center overflow-hidden">
             <img src={heroArt} alt="" width={1400} height={306} className="block h-auto w-[86%] min-w-[30rem] max-w-[82rem] shrink-0 select-none object-contain object-bottom opacity-80" />
