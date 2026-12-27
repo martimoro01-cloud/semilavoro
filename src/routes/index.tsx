@@ -64,8 +64,8 @@ function Index() {
               </Link>
             ))}
           </div>
-          <div aria-hidden="true" className="pointer-events-none relative z-0 -mx-4 mt-4 flex w-[calc(100%+2rem)] max-w-7xl items-end justify-center sm:mx-auto sm:w-full lg:-mt-[7rem]">
-            <img src={heroBridgeArt} alt="" className="h-auto max-h-[clamp(14rem,50svh,29rem)] w-full select-none object-contain object-bottom" />
+          <div aria-hidden="true" className="pointer-events-none relative z-0 -mx-4 mt-4 flex w-[calc(100%+2rem)] max-w-7xl items-end justify-center sm:mx-auto sm:w-full lg:mt-4">
+            <img src={heroBridgeArt} alt="" className="h-auto max-h-[clamp(14rem,46svh,28rem)] w-full select-none object-contain object-bottom" />
           </div>
         </div>
       </section>
