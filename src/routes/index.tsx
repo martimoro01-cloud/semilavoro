@@ -37,6 +37,19 @@ function Index() {
   const { data: annunciInPrimoPiano = [] } = useQuery({ queryKey: ["annunci", "primo-piano"], queryFn: () => fetchAnnunci({ primoPiano: true }) });
   return (
     <SiteLayout>
+      {/* Reversible editorial duotone for homepage illustrations; original artwork is unchanged. */}
+      <svg aria-hidden="true" focusable="false" width={0} height={0} className="pointer-events-none absolute overflow-hidden">
+        <defs>
+          <filter id="semi-illustration-duotone" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0.082 0.180 0.651 0.914 0.976" />
+              <feFuncG type="table" tableValues="0.086 0.180 0.553 0.741 0.914" />
+              <feFuncB type="table" tableValues="0.075 0.157 0.188 0.325 0.741" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
       {/* Hero — editorial composition */}
       <section className="relative isolate overflow-hidden bg-[#f9e9bd]">
         <div className="mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-start px-6 pt-[clamp(2rem,4.5svh,3rem)] pb-[clamp(2rem,6svh,4rem)] text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
@@ -55,7 +68,7 @@ function Index() {
                 className={`group flex h-[112px] w-full min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary px-2 text-center font-sans text-base font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#53634d] sm:grid sm:grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] sm:gap-2 sm:px-4 sm:text-left sm:text-lg lg:grid-cols-[2.5rem_minmax(0,1fr)_1.25rem] lg:gap-2 lg:px-3 xl:grid-cols-[3.25rem_minmax(0,1fr)_1.5rem] xl:gap-3 xl:px-5 ${to === "/pubblica-annuncio" ? "order-1" : "order-2"}`}
               >
                 <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center sm:size-11 xl:size-14">
-                  <img src={icon} alt="" width={128} height={128} className="size-10 object-contain xl:size-[3.25rem]" />
+                  <img src={icon} style={{ filter: "url(#semi-illustration-duotone)" }} alt="" width={128} height={128} className="size-10 object-contain xl:size-[3.25rem]" />
                 </span>
                 <span className="min-w-0">{label}</span>
                 <span aria-hidden="true" className="hidden size-5 place-items-center transition-transform group-hover:translate-x-1 sm:grid">
@@ -65,7 +78,7 @@ function Index() {
             ))}
           </div>
           <div aria-hidden="true" className="pointer-events-none relative z-0 -mx-4 mt-[clamp(0.75rem,2svh,1.5rem)] flex w-[calc(100%+2rem)] max-w-7xl flex-1 items-center justify-center sm:mx-auto sm:w-full">
-            <img src={heroBridgeArt} alt="" className="h-auto max-h-[clamp(14rem,46svh,28rem)] w-full select-none object-contain object-bottom" />
+            <img src={heroBridgeArt} style={{ filter: "url(#semi-illustration-duotone)" }} alt="" className="h-auto max-h-[clamp(14rem,46svh,28rem)] w-full select-none object-contain object-bottom" />
           </div>
         </div>
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px w-full bg-[#53634d]" />
@@ -81,7 +94,7 @@ function Index() {
               <Link to="/annunci-in-primo-piano" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#53634d] px-6 py-3.5 text-sm font-medium text-[#f9e9bd] transition-colors hover:bg-[#53634d]/90">Vedi tutti gli annunci in primo piano <ArrowRight className="h-4 w-4"/></Link>
             </div>
             <div aria-hidden="true" className="flex min-w-0 items-center justify-center md:justify-end">
-            <img src={jobsArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
+            <img src={jobsArt} style={{ filter: "url(#semi-illustration-duotone)" }} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
           </div>
           </div>
           <div className="mt-9 grid w-full gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -131,7 +144,7 @@ function Index() {
       <section className="bg-[#f9e9bd] py-16 md:py-24">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-9 px-6 sm:px-10 md:grid-cols-[1fr_1fr] md:gap-16">
           <div aria-hidden="true" className="flex min-w-0 items-center justify-center order-2 md:order-1 md:justify-start">
-            <img src={volunteerArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
+            <img src={volunteerArt} style={{ filter: "url(#semi-illustration-duotone)" }} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
           </div>
           <div className="order-1 md:order-2">
             <h2 className="max-w-xl text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Nuove opportunità.<br className="hidden md:block"/> Nuove strade.</h2>
@@ -150,7 +163,7 @@ function Index() {
       <section id="contatti" className="scroll-mt-[5.3125rem] bg-[#f9e9bd] py-16 sm:scroll-mt-24 md:py-24">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-9 px-6 sm:px-10 md:grid-cols-[.9fr_1fr] md:gap-16">
           <div aria-hidden="true" className="flex min-w-0 items-center justify-center order-2 md:order-1 md:justify-start">
-            <img src={contactArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
+            <img src={contactArt} style={{ filter: "url(#semi-illustration-duotone)" }} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
           </div>
           <div className="order-1 md:order-2">
             <h2 className="text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Contatti</h2>
@@ -216,7 +229,7 @@ function Recensioni() {
             </div>
           </div>
           <div aria-hidden="true" className="flex min-w-0 items-center justify-center md:justify-end">
-            <img src={reviewsArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
+            <img src={reviewsArt} style={{ filter: "url(#semi-illustration-duotone)" }} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
           </div>
         </div>
         {messaggio && <p role="status" className="mt-5 rounded-xl border border-[#53634d]/30 p-4 text-sm">{messaggio}</p>}
