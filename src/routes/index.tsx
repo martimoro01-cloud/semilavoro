@@ -39,13 +39,12 @@ function Index() {
     <SiteLayout>
       {/* Hero — editorial composition */}
       <section className="relative isolate overflow-hidden bg-background">
-        <div className="mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col justify-center px-6 py-12 sm:px-10 lg:min-h-[calc(100svh-6rem)] lg:py-16">
-          <h1 className="relative z-10 max-w-6xl text-[clamp(2rem,3.7vw,3.4rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-brand-green">
+        <div className="mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-center px-6 py-9 text-center sm:px-10 lg:min-h-[calc(100svh-6rem)] lg:py-10">
+          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.9rem,3.7vw,3.4rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-brand-green">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="mt-8 grid items-center gap-8 lg:mt-5 lg:grid-cols-[1.12fr_1fr] lg:gap-10">
-            <div className="grid w-full max-w-[39rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 lg:gap-4">
+          <div className="relative z-10 mx-auto mt-8 grid w-full max-w-[43rem] grid-cols-1 gap-4 sm:grid-cols-2 md:mt-10 md:gap-5">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
@@ -64,11 +63,9 @@ function Index() {
                 </span>
               </Link>
             ))}
-
-            </div>
-            <div aria-hidden="true" className="pointer-events-none flex justify-center lg:justify-end">
-              <img src={heroArt} alt="" className="h-auto w-full max-w-[29rem] object-contain" />
-            </div>
+          </div>
+          <div aria-hidden="true" className="pointer-events-none mt-6 flex w-full max-w-[44rem] justify-center md:mt-7">
+            <img src={heroArt} alt="" className="h-auto max-h-[clamp(13rem,40svh,23rem)] w-auto max-w-full select-none object-contain" />
           </div>
         </div>
       </section>
