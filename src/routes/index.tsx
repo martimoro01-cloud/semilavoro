@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;600&family=Nunito+Sans:wght@400;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Lora:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap",
       },
     ],
   }),
@@ -52,16 +52,14 @@ function Index() {
           <div className="absolute -right-56 -top-48 h-[680px] w-[680px] rounded-full border-[90px] border-[#E3AD57]/[0.16]" />
         </div>
         <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-12 text-center md:pb-24 md:pt-16">
-          <h1 className="max-w-4xl [font-family:Inter,Arial,sans-serif] text-[clamp(1.875rem,9vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-5xl md:text-[3.5rem] lg:text-[4rem]">
-            Il lavoro educativo
-            <br />
-            cresce qui
+          <h1 className="max-w-full [font-family:Lora,Georgia,serif] text-[clamp(1.875rem,6.6vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.025em] sm:whitespace-nowrap sm:text-[2.125rem] md:text-[2.625rem] lg:text-[3.25rem] xl:text-[3.5rem]">
+            Il lavoro educativo cresce qui
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-balance [font-family:Inter,Arial,sans-serif] text-[15px] leading-relaxed text-muted-foreground sm:text-base md:text-lg">
+          <p className="mx-auto mt-5 max-w-4xl text-pretty [font-family:'DM_Sans',Arial,sans-serif] text-[15px] leading-relaxed text-muted-foreground sm:text-base md:text-lg">
             Il punto d'incontro tra chi lavora nel sociale e chi sta cercando
             proprio te.
           </p>
-          <div className="mx-auto mt-10 grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
+          <div className="mx-auto mt-16 grid w-full max-w-3xl md:mt-20 grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
