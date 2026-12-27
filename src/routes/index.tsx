@@ -7,7 +7,8 @@ import { areeDiIntervento } from "@/lib/annunci";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
-import { Megaphone, Search, MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
+import { MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
+import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,18 +63,16 @@ function Index() {
           </p>
           <div className="mx-auto mt-10 grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
             {([
-              { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: Megaphone },
-              { to: "/trova-lavoro", label: "Trova lavoro", icon: Search },
-            ] as const).map(({ to, label, icon: Icon }) => (
+              { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
+              { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
+            ] as const).map(({ to, label, icon }) => (
               <Link
                 key={to}
                 to={to}
                 className="group grid h-[124px] w-full min-w-0 grid-cols-[3rem_minmax(0,1fr)_2rem] items-center gap-3 rounded-[1.75rem] border border-primary/10 bg-primary px-4 text-left font-sans text-lg font-normal leading-tight text-primary-foreground shadow-lg shadow-primary/10 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:h-[136px] md:grid-cols-[3.5rem_minmax(0,1fr)_2.25rem] md:px-5 md:text-xl lg:text-[1.4rem]"
               >
-                <span aria-hidden="true" className="relative grid size-12 isolate place-items-center overflow-hidden rounded-2xl border border-brand-green/20 bg-background/85 text-brand-green shadow-sm md:size-14">
-                  <span className="absolute -bottom-2 -left-2 size-10 rounded-full bg-brand-green/10 md:size-12" />
-                  <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-primary/80" />
-                  <Icon className="relative z-10 size-8 fill-brand-green/10 drop-shadow-[0_1px_0_rgba(255,255,255,0.65)] md:size-9" strokeWidth={1.8} />
+                <span aria-hidden="true" className="grid size-12 place-items-center rounded-2xl border border-brand-green/15 bg-background/85 shadow-sm md:size-14">
+                  <img src={icon} alt="" width={128} height={128} className="size-11 object-contain md:size-[3.25rem]" />
                 </span>
                 <span className="min-w-0">{label}</span>
                 <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-primary-foreground/15 transition-transform group-hover:translate-x-1 md:size-9">
