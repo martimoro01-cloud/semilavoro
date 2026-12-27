@@ -64,7 +64,6 @@ function Index() {
               </Link>
             ))}
           </div>
-          <div className="mt-10 h-px w-16 shrink-0 bg-brand-green/50 md:mt-12" aria-hidden="true" />
         </div>
         <div aria-hidden="true" className="pointer-events-none mx-auto w-full max-w-6xl shrink-0 overflow-hidden">
           <img src={heroArt} alt="" width={1200} height={262} className="block h-auto max-h-[clamp(5.5rem,23vh,13rem)] w-full select-none object-contain object-bottom" />
