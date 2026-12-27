@@ -63,6 +63,7 @@ function Index() {
               </Link>
             ))}
           </div>
+          <div className="mt-12 h-px w-16 shrink-0 bg-brand-green/50 md:mt-16" aria-hidden="true" />
         </div>
       </section>
 
