@@ -221,7 +221,7 @@ function Recensioni() {
             tipo !== "educatore" && tipo !== "servizio" ? <p>Completa il tuo profilo per inviare una recensione.</p> :
             <form onSubmit={invia} className="grid gap-5">
               <div><label htmlFor="review-name" className="text-sm font-semibold">Nome da mostrare *</label><input id="review-name" name="nome" required minLength={2} maxLength={100} className="mt-2 w-full rounded-xl border border-input bg-[#f9e9bd] px-4 py-3" placeholder="Il tuo nome o nome del servizio" /></div>
-              <fieldset><legend className="text-sm font-semibold">Valutazione *</legend><div className="mt-2 flex gap-2">{[1,2,3,4,5].map(n => <button key={n} type="button" onClick={() => setValutazione(n)} aria-label={`${n} stelle`} aria-pressed={valutazione === n} className="rounded-lg p-1 focus-visible:outline-2 focus-visible:outline-[#53634d]"><Star className={`h-7 w-7 ${n <= valutazione ? "fill-[#53634d] text-[#53634d]" : "text-[#53634d]"}`} /></button>)}</div></fieldset>
+              <fieldset><legend className="text-sm font-semibold">Valutazione *</legend><div className="mt-2 flex gap-2">{[1,2,3,4,5].map(n => <button key={n} type="button" onClick={() => setValutazione(n)} aria-label={`${n} stelle`} aria-pressed={valutazione === n} className="rounded-lg p-1 focus-visible:outline-2 focus-visible:outline-[#53634d]"><Star className={`h-7 w-7 ${n <= valutazione ? "fill-[#956214] text-[#956214]" : "text-[#956214]"}`} /></button>)}</div></fieldset>
               <div><label htmlFor="review-text" className="text-sm font-semibold">La tua esperienza *</label><textarea id="review-text" name="testo" required minLength={20} maxLength={1200} rows={5} className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3" placeholder="Che cosa hai apprezzato? Cosa potremmo migliorare?" /></div>
               <p className="text-xs text-[#53634d]">La recensione sarà pubblicata immediatamente. Non inserire dati personali di altre persone.</p>
               <Button type="submit" disabled={sending} className="w-fit rounded-full bg-primary text-primary-foreground hover:bg-primary/90">{sending ? "Invio in corso..." : "Invia recensione"}</Button>
@@ -232,9 +232,9 @@ function Recensioni() {
         {!isError && recensioni.length === 0 && <div className="mt-9 rounded-3xl border border-dashed border-[#f5d78b]/50 p-8 text-center text-[#f5d78b]">Non ci sono ancora recensioni pubblicate. La tua potrebbe essere la prima!</div>}
         <div className="mt-9 grid w-full gap-5 md:grid-cols-2 lg:grid-cols-3">
           {recensioni.map(r => <article key={r.id} className="flex flex-col rounded-2xl border border-border/75 bg-background p-6 text-[#53634d]">
-            <div className="flex gap-1" aria-label={`${r.valutazione} stelle su 5`}>{[1,2,3,4,5].map(n => <Star key={n} className={`h-4 w-4 ${n <= r.valutazione ? "fill-[#53634d] text-[#53634d]" : "text-[#53634d]/30"}`} />)}</div>
+            <div className="flex gap-1" aria-label={`${r.valutazione} stelle su 5`}>{[1,2,3,4,5].map(n => <Star key={n} className={`h-4 w-4 ${n <= r.valutazione ? "fill-[#956214] text-[#956214]" : "text-[#956214]/35"}`} />)}</div>
             <p className="mt-5 flex-1 whitespace-pre-line leading-relaxed text-[#53634d]">{r.testo}</p>
-            <div className="mt-6 border-t border-border pt-4"><p className="font-semibold">{r.nome}</p><p className="text-xs text-[#53634d]">{r.ruolo === "servizio" ? "Servizio educativo" : "Educatore / operatore"}</p></div>
+            <div className="mt-6 border-t border-border pt-4"><p className="font-semibold text-[#956214]">{r.nome}</p><p className="text-xs text-[#53634d]">{r.ruolo === "servizio" ? "Servizio educativo" : "Educatore / operatore"}</p></div>
           </article>)}
         </div>
       </div>
