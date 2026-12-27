@@ -9,7 +9,7 @@ import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
 import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
-import { heroBuildingsArt, heroGroupArt, jobsArt, volunteerArt, reviewsArt, contactArt } from "@/assets/home-illustrations-v2";
+import { heroBridgeArt, jobsArt, volunteerArt, reviewsArt, contactArt } from "@/assets/home-illustrations-v2";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -64,13 +64,8 @@ function Index() {
               </Link>
             ))}
           </div>
-          <div aria-hidden="true" className="pointer-events-none relative z-0 mx-auto mt-5 grid w-full max-w-7xl grid-cols-2 items-end gap-3 sm:gap-6 lg:-mt-6 lg:gap-10">
-            <div className="flex min-w-0 items-end justify-start">
-              <img src={heroBuildingsArt} alt="" className="h-auto max-h-[clamp(10rem,43svh,25rem)] w-full max-w-[35rem] select-none object-contain object-left-bottom" />
-            </div>
-            <div className="flex min-w-0 items-end justify-end">
-              <img src={heroGroupArt} alt="" className="h-auto max-h-[clamp(12rem,46svh,26rem)] w-full max-w-[35rem] select-none object-contain object-right-bottom" />
-            </div>
+          <div aria-hidden="true" className="pointer-events-none relative z-0 -mx-4 mt-4 flex w-[calc(100%+2rem)] max-w-7xl items-end justify-center sm:mx-auto sm:w-full lg:-mt-[7rem]">
+            <img src={heroBridgeArt} alt="" className="h-auto max-h-[clamp(14rem,50svh,29rem)] w-full select-none object-contain object-bottom" />
           </div>
         </div>
       </section>
