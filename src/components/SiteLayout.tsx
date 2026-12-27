@@ -149,7 +149,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <main>{children}</main>
+      <main className="bg-[#f9e9bd]">{children}</main>
 
       {/* Footer */}
       <footer className="border-t border-border py-10">
