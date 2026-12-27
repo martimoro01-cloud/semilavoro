@@ -44,7 +44,7 @@ function Index() {
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="relative z-10 mx-auto mt-8 grid w-full max-w-[43rem] grid-cols-1 gap-4 sm:grid-cols-2 md:mt-10 md:gap-5">
+          <div className="relative z-10 mx-auto mt-8 grid w-full max-w-[43rem] grid-cols-2 items-center gap-x-3 gap-y-6 sm:gap-x-5 md:mt-10 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_minmax(0,1.85fr)_minmax(0,1fr)] lg:gap-4 xl:gap-6">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
@@ -52,26 +52,26 @@ function Index() {
               <Link
                 key={to}
                 to={to}
-                className="group grid h-[104px] w-full min-w-0 grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] items-center gap-3 rounded-2xl border border-primary/20 bg-primary px-4 text-left font-sans text-lg font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green md:h-[112px] md:grid-cols-[3.25rem_minmax(0,1fr)_1.5rem] md:px-5 md:text-lg"
+                className={`group flex h-[112px] w-full min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary px-2 text-center font-sans text-base font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-green sm:grid sm:grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] sm:gap-2 sm:px-4 sm:text-left sm:text-lg lg:grid-cols-[2.5rem_minmax(0,1fr)_1.25rem] lg:gap-2 lg:px-3 xl:grid-cols-[3.25rem_minmax(0,1fr)_1.5rem] xl:gap-3 xl:px-5 ${to === "/pubblica-annuncio" ? "order-1" : "order-2 lg:order-3"}`}
               >
-                <span aria-hidden="true" className="grid size-12 place-items-center md:size-14">
-                  <img src={icon} alt="" width={128} height={128} className="size-11 object-contain md:size-[3.25rem]" />
+                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center sm:size-11 xl:size-14">
+                  <img src={icon} alt="" width={128} height={128} className="size-10 object-contain xl:size-[3.25rem]" />
                 </span>
                 <span className="min-w-0">{label}</span>
-                <span aria-hidden="true" className="grid size-6 place-items-center transition-transform group-hover:translate-x-1">
+                <span aria-hidden="true" className="hidden size-5 place-items-center transition-transform group-hover:translate-x-1 sm:grid">
                   <ArrowRight className="size-5" strokeWidth={1.75} />
                 </span>
               </Link>
             ))}
-          </div>
-          <div aria-hidden="true" className="pointer-events-none mt-6 flex w-full max-w-[44rem] justify-center md:mt-7">
-            <img src={heroArt} alt="" className="h-auto max-h-[clamp(13rem,40svh,23rem)] w-auto max-w-full select-none object-contain" />
+            <div aria-hidden="true" className="pointer-events-none order-3 col-span-2 flex w-full min-w-0 justify-center lg:order-2 lg:col-span-1">
+              <img src={heroArt} alt="" className="h-auto max-h-[clamp(16rem,54svh,31rem)] w-full max-w-[38rem] select-none object-contain" />
+            </div>
           </div>
         </div>
       </section>
 
       {/* Annunci in primo piano */}
-      <section id="annunci" className="scroll-mt-[5.3125rem] bg-[#dce8d9] py-14 sm:scroll-mt-24 md:py-20">
+      <section id="annunci" className="scroll-mt-[5.3125rem] bg-[#d4e2b6] py-14 sm:scroll-mt-24 md:py-20">
         <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
           <div className="grid items-center gap-7 md:grid-cols-[1fr_.8fr] md:gap-12">
             <div>
@@ -199,7 +199,7 @@ function Recensioni() {
     void refetch();
   }
   return (
-    <section id="dicono-di-noi" className="scroll-mt-[5.3125rem] bg-[#dce8d9] py-14 sm:scroll-mt-24 md:py-20">
+    <section id="dicono-di-noi" className="scroll-mt-[5.3125rem] bg-[#d4e2b6] py-14 sm:scroll-mt-24 md:py-20">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
         <div className="grid items-center gap-7 md:grid-cols-[1fr_.8fr] md:gap-12">
           <div>
