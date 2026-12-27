@@ -9,7 +9,6 @@ import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
 import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
-import { heroBackground } from "@/assets/hero-background";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,18 +37,8 @@ function Index() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-background">
-        {/* Illustrazione decorativa: educazione, dialogo e cooperazione */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <img
-            src={heroBackground}
-            alt=""
-            width={1800}
-            height={600}
-            className="absolute bottom-0 left-0 h-auto w-full max-w-none select-none opacity-45 md:opacity-60"
-          />
-        </div>
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-12 text-center md:pb-16 md:pt-14 lg:min-h-[clamp(28rem,66svh,34rem)] lg:justify-center lg:py-[clamp(2.5rem,6vh,4rem)]">
+      <section className="flex min-h-[calc(100svh-5.3125rem)] flex-col border-b border-brand-green/30 bg-background sm:min-h-[calc(100svh-6rem)]">
+        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 py-12 text-center md:py-16">
           <h1 className="mx-auto max-w-[60rem] font-display text-[clamp(1.625rem,3.8vw,2.65rem)] font-medium leading-[1.24] tracking-[-0.025em] text-brand-green">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden sm:block" />{" "}
             e chi sta cercando proprio te
@@ -74,13 +63,12 @@ function Index() {
               </Link>
             ))}
           </div>
-          <div className="mt-16 h-px w-16 bg-brand-green/50 md:mt-10 lg:mt-12" aria-hidden="true" />
         </div>
       </section>
 
       {/* Annunci in primo piano */}
-      <section id="annunci" className="scroll-mt-24 border-t border-border bg-muted/30 py-20 md:py-24">
-        <div className="mx-auto max-w-6xl px-6">
+      <section id="annunci" className="flex min-h-[calc(100svh-5.3125rem)] flex-col justify-center sm:min-h-[calc(100svh-6rem)] scroll-mt-[5.3125rem] bg-muted/30 py-16 sm:scroll-mt-24 md:py-20">
+        <div className="mx-auto w-full max-w-6xl px-6">
           <div className="flex items-end justify-between gap-4">
             <h2 className="text-3xl font-bold md:text-4xl">
               <span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Opportunità selezionate</span>
@@ -134,8 +122,8 @@ function Index() {
       </section>
 
       {/* Concorsi e bandi */}
-      <section className="border-t border-border bg-primary/[0.06] py-20 md:py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_auto]">
+      <section className="flex min-h-[calc(100svh-5.3125rem)] flex-col justify-center sm:min-h-[calc(100svh-6rem)] border-t border-border bg-primary/[0.06] py-16 md:py-20">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_auto]">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Non solo annunci di lavoro</p>
             <h2 className="mt-3 max-w-2xl text-4xl font-bold leading-tight md:text-5xl">Nuove opportunità. <span className="font-display italic text-primary">Nuove strade.</span></h2>
@@ -148,8 +136,8 @@ function Index() {
       <Recensioni />
       
       {/* Contatti */}
-      <section id="contatti" className="scroll-mt-24 border-t border-border bg-muted/30 py-20 md:py-24">
-        <div className="mx-auto max-w-6xl px-6">
+      <section id="contatti" className="flex min-h-[calc(100svh-5.3125rem)] flex-col justify-center sm:min-h-[calc(100svh-6rem)] scroll-mt-[5.3125rem] border-t border-border bg-muted/30 py-16 sm:scroll-mt-24 md:py-20">
+        <div className="mx-auto w-full max-w-6xl px-6">
           <h2 className="text-3xl font-bold md:text-4xl"><span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Restiamo in contatto</span>Contatti</h2>
           <div className="mt-8 max-w-xl rounded-3xl border border-border bg-card p-7">
             <h3 className="text-xl font-bold">Hai domande?</h3>
@@ -208,8 +196,8 @@ function Recensioni() {
     void refetch();
   }
   return (
-    <section id="dicono-di-noi" className="scroll-mt-24 border-t border-border bg-background py-20 md:py-24">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="dicono-di-noi" className="flex min-h-[calc(100svh-5.3125rem)] flex-col justify-center sm:min-h-[calc(100svh-6rem)] scroll-mt-[5.3125rem] border-t border-border bg-background py-16 sm:scroll-mt-24 md:py-20">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
             <span className="mb-3 block text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Le esperienze della comunità</span>
