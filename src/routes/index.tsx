@@ -71,7 +71,7 @@ function Index() {
                 to={to}
                 className="group grid h-[124px] w-full min-w-0 grid-cols-[3rem_minmax(0,1fr)_2rem] items-center gap-3 rounded-[1.75rem] border border-primary/10 bg-primary px-4 text-left font-sans text-lg font-normal leading-tight text-primary-foreground shadow-lg shadow-primary/10 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:h-[136px] md:grid-cols-[3.5rem_minmax(0,1fr)_2.25rem] md:px-5 md:text-xl lg:text-[1.4rem]"
               >
-                <span aria-hidden="true" className="grid size-12 place-items-center rounded-2xl border border-brand-green/15 bg-background/85 shadow-sm md:size-14">
+                <span aria-hidden="true" className="grid size-12 place-items-center md:size-14">
                   <img src={icon} alt="" width={128} height={128} className="size-11 object-contain md:size-[3.25rem]" />
                 </span>
                 <span className="min-w-0">{label}</span>
