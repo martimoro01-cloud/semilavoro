@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;600&family=Nunito+Sans:wght@400;600;700&display=swap",
       },
     ],
   }),
@@ -51,13 +51,13 @@ function Index() {
           <div className="absolute -left-48 top-12 h-[540px] w-[540px] rounded-full border-[70px] border-[#B8D7A8]/40" />
           <div className="absolute -right-56 -top-48 h-[680px] w-[680px] rounded-full border-[90px] border-[#E3AD57]/[0.16]" />
         </div>
-        <div className="relative mx-auto flex min-h-[560px] max-w-6xl flex-col items-center justify-center px-6 pb-24 pt-20 text-center md:min-h-[660px] md:pb-32 md:pt-24">
-          <h1 className="max-w-4xl text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+        <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-12 text-center md:pb-24 md:pt-16">
+          <h1 className="max-w-4xl [font-family:Inter,Arial,sans-serif] text-[clamp(1.875rem,9vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-5xl md:text-[3.5rem] lg:text-[4rem]">
             Il lavoro educativo
             <br />
             cresce qui
           </h1>
-          <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
+          <p className="mx-auto mt-5 max-w-xl text-balance [font-family:Inter,Arial,sans-serif] text-[15px] leading-relaxed text-muted-foreground sm:text-base md:text-lg">
             Il punto d'incontro tra chi lavora nel sociale e chi sta cercando
             proprio te.
           </p>
