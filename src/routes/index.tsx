@@ -9,6 +9,7 @@ import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
 import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
+import { heroArt, jobsArt, volunteerArt, reviewsArt, contactArt } from "@/assets/home-editorial-art";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,12 +39,12 @@ function Index() {
     <SiteLayout>
       {/* Hero */}
       <section className="flex min-h-[calc(100svh-5.3125rem)] flex-col border-b border-brand-green/30 bg-background sm:min-h-[calc(100svh-6rem)]">
-        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 py-12 text-center md:py-16">
+        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 py-8 text-center md:py-8">
           <h1 className="mx-auto max-w-[60rem] font-display text-[clamp(1.625rem,3.8vw,2.65rem)] font-medium leading-[1.24] tracking-[-0.025em] text-brand-green">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden sm:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="mx-auto mt-16 grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 md:gap-6 lg:mt-[clamp(3.5rem,8vh,5rem)]">
+          <div className="mx-auto mt-12 grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 md:gap-6 lg:mt-[clamp(3rem,7vh,4.5rem)]">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
@@ -63,19 +64,22 @@ function Index() {
               </Link>
             ))}
           </div>
-          <div className="mt-12 h-px w-16 shrink-0 bg-brand-green/50 md:mt-16" aria-hidden="true" />
+          <div className="mt-10 h-px w-16 shrink-0 bg-brand-green/50 md:mt-12" aria-hidden="true" />
+        </div>
+        <div aria-hidden="true" className="pointer-events-none mx-auto w-full max-w-6xl shrink-0 overflow-hidden">
+          <img src={heroArt} alt="" width={1200} height={262} className="block h-auto max-h-[clamp(5.5rem,23vh,13rem)] w-full select-none object-contain object-bottom" />
         </div>
       </section>
 
       {/* Annunci in primo piano */}
       <section id="annunci" className="flex min-h-[calc(100svh-5.3125rem)] flex-col justify-center sm:min-h-[calc(100svh-6rem)] scroll-mt-[5.3125rem] bg-muted/30 py-16 sm:scroll-mt-24 md:py-20">
         <div className="mx-auto w-full max-w-6xl px-6">
-          <div className="flex items-end justify-between gap-4">
+          <div className="flex flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:items-end">
             <h2 className="text-3xl font-bold md:text-4xl">
               <span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Opportunità selezionate</span>
               Annunci in primo piano
             </h2>
-
+            <img src={jobsArt} alt="" aria-hidden="true" width={400} height={267} loading="lazy" decoding="async" className="w-40 self-center object-contain sm:w-48 sm:self-end lg:w-56" />
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -124,13 +128,16 @@ function Index() {
 
       {/* Concorsi e bandi */}
       <section className="flex min-h-[calc(100svh-5.3125rem)] flex-col justify-center sm:min-h-[calc(100svh-6rem)] border-t border-border bg-primary/[0.06] py-16 md:py-20">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_auto]">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_minmax(0,0.65fr)]">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Non solo annunci di lavoro</p>
             <h2 className="mt-3 max-w-2xl text-4xl font-bold leading-tight md:text-5xl">Nuove opportunità. <span className="font-display italic text-primary">Nuove strade.</span></h2>
             <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">Scopri le opportunità di volontariato nel terzo settore e metti la tua motivazione al servizio della comunità.</p>
           </div>
-          <Link to="/volontariato" className="inline-flex items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground transition-transform hover:-translate-y-1"><HeartHandshake className="h-5 w-5" /> Esplora il volontariato <ArrowRight className="h-5 w-5" /></Link>
+          <div className="flex flex-col items-center gap-7">
+            <img src={volunteerArt} alt="" aria-hidden="true" width={400} height={267} loading="lazy" decoding="async" className="w-full max-w-[21rem] object-contain" />
+            <Link to="/volontariato" className="inline-flex items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground transition-transform hover:-translate-y-1"><HeartHandshake className="h-5 w-5" /> Esplora il volontariato <ArrowRight className="h-5 w-5" /></Link>
+          </div>
         </div>
       </section>
       {/* Recensioni della comunità, pubblicate immediatamente */}
@@ -139,6 +146,8 @@ function Index() {
       {/* Contatti */}
       <section id="contatti" className="flex min-h-[calc(100svh-5.3125rem)] flex-col justify-center sm:min-h-[calc(100svh-6rem)] scroll-mt-[5.3125rem] border-t border-border bg-muted/30 py-16 sm:scroll-mt-24 md:py-20">
         <div className="mx-auto w-full max-w-6xl px-6">
+          <div className="grid items-center gap-8 md:grid-cols-[1fr_minmax(0,0.7fr)]">
+            <div>
           <h2 className="text-3xl font-bold md:text-4xl"><span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Restiamo in contatto</span>Contatti</h2>
           <div className="mt-8 max-w-xl rounded-3xl border border-border bg-card p-7">
             <h3 className="text-xl font-bold">Hai domande?</h3>
@@ -152,6 +161,9 @@ function Index() {
               <Mail className="h-4 w-4" />
               info@semilavoro.it
             </a>
+          </div>
+            </div>
+            <img src={contactArt} alt="" aria-hidden="true" width={400} height={267} loading="lazy" decoding="async" className="mx-auto w-full max-w-[21rem] object-contain" />
           </div>
         </div>
       </section>
@@ -205,7 +217,10 @@ function Recensioni() {
             <h2 className="text-3xl font-bold md:text-4xl">Le vostre recensioni</h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">Racconta la tua esperienza con SEMI. Le recensioni vengono pubblicate subito dopo l’invio.</p>
           </div>
-          <Button className="rounded-full" onClick={() => setAperto(v => !v)}>{aperto ? "Chiudi" : "Scrivi una recensione"}</Button>
+          <div className="flex flex-wrap items-end justify-between gap-4 sm:justify-end">
+            <img src={reviewsArt} alt="" aria-hidden="true" width={400} height={267} loading="lazy" decoding="async" className="w-36 object-contain sm:w-44 lg:w-52" />
+            <Button className="rounded-full" onClick={() => setAperto(v => !v)}>{aperto ? "Chiudi" : "Scrivi una recensione"}</Button>
+          </div>
         </div>
         {messaggio && <p role="status" className="mt-5 rounded-xl border border-border p-4 text-sm">{messaggio}</p>}
         {aperto && (
