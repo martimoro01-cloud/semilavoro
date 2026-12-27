@@ -71,8 +71,8 @@
 }
 
 @theme {
-  --font-display: "Lora", "Georgia", serif;
-  --font-sans: "DM Sans", "Segoe UI", sans-serif;
+  --font-display: "Inter", "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Segoe UI", sans-serif;
 }
 
 @layer base {
