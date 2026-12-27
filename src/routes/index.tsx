@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
 import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
 import { heroArt, jobsArt, volunteerArt, reviewsArt, contactArt } from "@/assets/home-editorial-art";
+import { heroLeftArt, heroRightArt } from "@/assets/hero-side-art";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,8 +39,15 @@ function Index() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="flex min-h-[calc(100svh-5.3125rem)] flex-col bg-background sm:min-h-[calc(100svh-6rem)]">
-        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 py-8 text-center md:py-8">
+      <section className="relative isolate flex min-h-[calc(100svh-5.3125rem)] flex-col overflow-hidden bg-background sm:min-h-[calc(100svh-6rem)]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <img src={heroLeftArt} alt="" width={520} height={520} className="absolute -left-20 top-[8%] w-[clamp(10rem,25vw,24rem)] select-none opacity-25 sm:-left-16 sm:opacity-40 xl:-left-12 xl:opacity-55" />
+          <img src={heroRightArt} alt="" width={520} height={520} className="absolute -right-20 top-[25%] w-[clamp(10rem,25vw,24rem)] select-none opacity-25 sm:-right-16 sm:opacity-40 xl:-right-12 xl:opacity-55" />
+          <div className="absolute inset-x-0 bottom-0 flex justify-center overflow-hidden">
+            <img src={heroArt} alt="" width={1400} height={306} className="block h-auto w-full min-w-[34rem] max-w-none shrink-0 select-none object-contain object-bottom opacity-80" />
+          </div>
+        </div>
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 pb-[clamp(7rem,15vw,12rem)] pt-12 text-center md:pt-14">
           <h1 className="mx-auto max-w-6xl font-display text-[clamp(1.75rem,3.7vw,3.2rem)] font-medium leading-[1.24] tracking-[-0.025em] text-brand-green">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden sm:block" />{" "}
             e chi sta cercando proprio te
@@ -64,9 +72,6 @@ function Index() {
               </Link>
             ))}
           </div>
-        </div>
-        <div aria-hidden="true" className="pointer-events-none flex w-full shrink-0 justify-center overflow-hidden">
-          <img src={heroArt} alt="" width={1400} height={306} className="block h-auto w-full min-w-[34rem] max-w-none shrink-0 select-none object-contain object-bottom" />
         </div>
       </section>
 
