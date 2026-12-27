@@ -7,7 +7,7 @@ import { areeDiIntervento } from "@/lib/annunci";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
-import { Megaphone, Search, MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
+import { FilePlus2, BriefcaseBusiness, MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -60,31 +60,25 @@ function Index() {
             Il punto d'incontro tra chi lavora nel sociale e chi sta cercando
             proprio te.
           </p>
-          <div className="mx-auto mt-10 grid w-full max-w-3xl auto-rows-fr gap-4 sm:grid-cols-2 md:gap-6">
-            <Link
-              to="/pubblica-annuncio"
-              className="group flex min-h-28 w-full items-center justify-between gap-3 rounded-[1.75rem] border border-primary/10 bg-primary px-4 py-6 text-left text-lg font-bold leading-tight text-primary-foreground shadow-xl shadow-primary/10 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:px-5 md:text-xl lg:px-7 lg:text-2xl"
-            >
-              <span className="flex min-w-0 items-center gap-3">
-                <Megaphone aria-hidden="true" className="h-7 w-7 shrink-0 md:h-8 md:w-8" />
-                Pubblica annuncio
-              </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-foreground/20 transition-transform group-hover:translate-x-1">
-                <ArrowRight aria-hidden="true" className="h-5 w-5" />
-              </span>
-            </Link>
-            <Link
-              to="/trova-lavoro"
-              className="group flex min-h-28 w-full items-center justify-between gap-3 rounded-[1.75rem] border border-primary/10 bg-primary px-4 py-6 text-left text-lg font-bold leading-tight text-primary-foreground shadow-xl shadow-primary/10 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:px-5 md:text-xl lg:px-7 lg:text-2xl"
-            >
-              <span className="flex min-w-0 items-center gap-3">
-                <Search aria-hidden="true" className="h-7 w-7 shrink-0 md:h-8 md:w-8" />
-                Trova lavoro
-              </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-foreground/20 transition-transform group-hover:translate-x-1">
-                <ArrowRight aria-hidden="true" className="h-5 w-5" />
-              </span>
-            </Link>
+          <div className="mx-auto mt-10 grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
+            {([
+              { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: FilePlus2 },
+              { to: "/trova-lavoro", label: "Trova lavoro", icon: BriefcaseBusiness },
+            ] as const).map(({ to, label, icon: Icon }) => (
+              <Link
+                key={to}
+                to={to}
+                className="group grid h-[124px] w-full min-w-0 grid-cols-[3rem_minmax(0,1fr)_2rem] items-center gap-3 rounded-[1.75rem] border border-primary/10 bg-primary px-4 text-left font-sans text-lg font-normal leading-tight text-primary-foreground shadow-lg shadow-primary/10 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:h-[136px] md:grid-cols-[3.5rem_minmax(0,1fr)_2.25rem] md:px-5 md:text-xl lg:text-[1.4rem]"
+              >
+                <span aria-hidden="true" className="grid size-12 place-items-center rounded-2xl border border-primary-foreground/15 bg-background/30 md:size-14">
+                  <Icon className="size-8 md:size-9" strokeWidth={1.6} />
+                </span>
+                <span className="min-w-0">{label}</span>
+                <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-primary-foreground/15 transition-transform group-hover:translate-x-1 md:size-9">
+                  <ArrowRight className="size-5" strokeWidth={1.75} />
+                </span>
+              </Link>
+            ))}
           </div>
           <div className="mt-16 h-px w-16 bg-brand-green/50" aria-hidden="true" />
         </div>
