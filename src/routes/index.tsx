@@ -49,12 +49,12 @@ function Index() {
             className="absolute bottom-0 left-0 h-auto w-full max-w-none select-none opacity-45 md:opacity-60"
           />
         </div>
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-12 text-center md:pb-24 md:pt-16">
+        <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-12 text-center md:pb-16 md:pt-14 lg:min-h-[clamp(28rem,66svh,34rem)] lg:justify-center lg:py-[clamp(2.5rem,6vh,4rem)]">
           <h1 className="mx-auto max-w-[60rem] font-display text-[clamp(1.625rem,3.8vw,2.65rem)] font-medium leading-[1.24] tracking-[-0.025em] text-brand-green">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden sm:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="mx-auto mt-16 grid w-full max-w-3xl md:mt-20 grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
+          <div className="mx-auto mt-16 grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 md:gap-6 lg:mt-[clamp(3.5rem,8vh,5rem)]">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
@@ -74,7 +74,7 @@ function Index() {
               </Link>
             ))}
           </div>
-          <div className="mt-16 h-px w-16 bg-brand-green/50" aria-hidden="true" />
+          <div className="mt-16 h-px w-16 bg-brand-green/50 md:mt-10 lg:mt-12" aria-hidden="true" />
         </div>
       </section>
 
