@@ -7,10 +7,7 @@ import { areeDiIntervento } from "@/lib/annunci";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
-import { MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
-import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
-import { jobsArt, volunteerArt, reviewsArt, contactArt } from "@/assets/home-illustrations-v2";
-import { heroPhotoArt } from "@/assets/hero-photo";
+import { Megaphone, Search, MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,26 +36,29 @@ function Index() {
   return (
     <SiteLayout>
       {/* Hero — editorial composition */}
-      <section className="relative isolate overflow-hidden bg-[#353e32]">
-        <img src={heroPhotoArt} alt="" aria-hidden="true" fetchPriority="high" decoding="async" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[84%_center] sm:object-center" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#151a15]/55" />
+      <section className="relative isolate overflow-hidden bg-[#f9e9bd]">
+        {/* Motivo grafico astratto: archi e trame, anziché illustrazioni botaniche */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-48 top-12 h-[540px] w-[540px] rounded-full border-[70px] border-[#B8D7A8]/40" />
+          <div className="absolute -right-56 -top-48 h-[680px] w-[680px] rounded-full border-[90px] border-[#E3AD57]/[0.16]" />
+        </div>
         <div className="relative mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-center px-6 py-16 text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
-          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.9rem,3.8vw,3.5rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-[#fff6dd] drop-shadow-sm">
+          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.65rem,3vw,2.7rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-[#53634d]">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
           <div className="relative z-20 mx-auto mt-10 grid w-full max-w-[41rem] md:mt-12 grid-cols-2 items-center gap-x-3 sm:gap-x-5">
             {([
-              { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
-              { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
-            ] as const).map(({ to, label, icon }) => (
+              { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: Megaphone },
+              { to: "/trova-lavoro", label: "Trova lavoro", icon: Search },
+            ] as const).map(({ to, label, icon: Icon }) => (
               <Link
                 key={to}
                 to={to}
                 className={`group flex h-[112px] w-full min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary px-2 text-center font-sans text-base font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#53634d] sm:grid sm:grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] sm:gap-2 sm:px-4 sm:text-left sm:text-lg lg:grid-cols-[2.5rem_minmax(0,1fr)_1.25rem] lg:gap-2 lg:px-3 xl:grid-cols-[3.25rem_minmax(0,1fr)_1.5rem] xl:gap-3 xl:px-5 ${to === "/pubblica-annuncio" ? "order-1" : "order-2"}`}
               >
                 <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center sm:size-11 xl:size-14">
-                  <img src={icon} alt="" width={128} height={128} className="size-10 object-contain xl:size-[3.25rem]" />
+                  <Icon className="size-9 xl:size-11" strokeWidth={1.65} />
                 </span>
                 <span className="min-w-0">{label}</span>
                 <span aria-hidden="true" className="hidden size-5 place-items-center transition-transform group-hover:translate-x-1 sm:grid">
@@ -74,15 +74,13 @@ function Index() {
       {/* Annunci in primo piano */}
       <section id="annunci" className="scroll-mt-[5.3125rem] bg-[#f9e9bd] text-[#53634d] py-16 sm:scroll-mt-24 md:py-24">
         <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
-          <div className="grid items-center gap-7 md:grid-cols-[1fr_.8fr] md:gap-12">
+          <div className="mx-auto max-w-3xl text-center">
             <div>
               <h2 className="text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Annunci in primo piano</h2>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-[#53634d] md:text-lg">Scopri le opportunità di lavoro nel settore educativo e sociale.</p>
+              <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#53634d] md:text-lg">Scopri le opportunità di lavoro nel settore educativo e sociale.</p>
               <Link to="/annunci-in-primo-piano" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#53634d] px-6 py-3.5 text-sm font-medium text-[#f9e9bd] transition-colors hover:bg-[#53634d]/90">Vedi tutti gli annunci in primo piano <ArrowRight className="h-4 w-4"/></Link>
             </div>
-            <div aria-hidden="true" className="flex min-w-0 items-center justify-center md:justify-end">
-            <img src={jobsArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
-          </div>
+
           </div>
           <div className="mt-9 grid w-full gap-5 md:grid-cols-2 lg:grid-cols-3">
             {annunciInPrimoPiano.map((annuncio) => (
@@ -129,13 +127,11 @@ function Index() {
 
       {/* Volontariato */}
       <section className="bg-[#f9e9bd] py-16 md:py-24">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-9 px-6 sm:px-10 md:grid-cols-[1fr_1fr] md:gap-16">
-          <div aria-hidden="true" className="flex min-w-0 items-center justify-center order-2 md:order-1 md:justify-start">
-            <img src={volunteerArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
-          </div>
-          <div className="order-1 md:order-2">
-            <h2 className="max-w-xl text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Nuove opportunità.<br className="hidden md:block"/> Nuove strade.</h2>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-[#53634d] md:text-lg">Scopri le opportunità di volontariato nel terzo settore e metti la tua motivazione al servizio della comunità.</p>
+        <div className="mx-auto w-full max-w-3xl px-6 text-center sm:px-10">
+
+          <div className="mx-auto">
+            <h2 className="mx-auto max-w-xl text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Nuove opportunità.<br className="hidden md:block"/> Nuove strade.</h2>
+            <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-[#53634d] md:text-lg">Scopri le opportunità di volontariato nel terzo settore e metti la tua motivazione al servizio della comunità.</p>
             <Link to="/volontariato" className="mt-7 inline-flex items-center justify-center gap-3 rounded-full bg-[#53634d] px-6 py-4 font-medium text-[#f9e9bd] transition-colors hover:bg-[#53634d]/90"><HeartHandshake className="h-5 w-5" /> Esplora il volontariato <ArrowRight className="h-5 w-5" /></Link>
           </div>
         </div>
@@ -148,11 +144,9 @@ function Index() {
 
       {/* Contatti */}
       <section id="contatti" className="scroll-mt-[5.3125rem] bg-[#f9e9bd] py-16 sm:scroll-mt-24 md:py-24">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-9 px-6 sm:px-10 md:grid-cols-[.9fr_1fr] md:gap-16">
-          <div aria-hidden="true" className="flex min-w-0 items-center justify-center order-2 md:order-1 md:justify-start">
-            <img src={contactArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
-          </div>
-          <div className="order-1 md:order-2">
+        <div className="mx-auto w-full max-w-3xl px-6 text-center sm:px-10">
+
+          <div className="mx-auto">
             <h2 className="text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Contatti</h2>
             <h3 className="mt-5 text-xl font-medium text-[#53634d]">Hai domande?</h3>
             <p className="mt-2 text-base leading-relaxed text-[#53634d] md:text-lg">Scrivici per informazioni, supporto o segnalazioni.</p>
@@ -206,22 +200,20 @@ function Recensioni() {
   return (
     <section id="dicono-di-noi" className="scroll-mt-[5.3125rem] bg-[#f9e9bd] text-[#53634d] py-16 sm:scroll-mt-24 md:py-24">
       <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
-        <div className="grid items-center gap-7 md:grid-cols-[1fr_.8fr] md:gap-12">
+        <div className="mx-auto max-w-3xl text-center">
           <div>
             <h2 className="text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Le vostre recensioni</h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#53634d] md:text-lg">Racconta la tua esperienza con SEMI. Le recensioni vengono pubblicate subito dopo l’invio.</p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-[#53634d] md:text-lg">Racconta la tua esperienza con SEMI. Le recensioni vengono pubblicate subito dopo l’invio.</p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Button className="h-auto rounded-full bg-[#53634d] px-6 py-3.5 font-medium text-[#f9e9bd] hover:bg-[#53634d]/90" onClick={() => setAperto(v => !v)}>{aperto ? "Chiudi" : "Scrivi una recensione"}</Button>
               <Link to="/recensioni" className="inline-flex items-center gap-2 rounded-full bg-[#53634d] px-5 py-3 text-sm font-medium text-[#f9e9bd] transition-colors hover:bg-[#53634d]/90">Leggi tutte le recensioni <ArrowRight className="h-4 w-4"/></Link>
             </div>
           </div>
-          <div aria-hidden="true" className="flex min-w-0 items-center justify-center md:justify-end">
-            <img src={reviewsArt} alt="" loading="lazy" decoding="async" className="h-auto w-full max-w-[14rem] select-none object-contain sm:max-w-[17rem]" />
-          </div>
+
         </div>
         {messaggio && <p role="status" className="mt-5 rounded-xl border border-[#53634d]/30 p-4 text-sm">{messaggio}</p>}
         {aperto && (
-          <div className="mt-8 w-full max-w-2xl rounded-3xl border border-border bg-background p-6 text-[#53634d] sm:p-8">
+          <div className="mx-auto mt-8 w-full max-w-2xl rounded-3xl border border-border bg-background p-6 text-[#53634d] sm:p-8">
             {!user ? <p>Per lasciare una recensione, <Link to="/auth" className="font-semibold text-[#53634d] underline">accedi o registrati</Link> al tuo account.</p> :
             tipo !== "educatore" && tipo !== "servizio" ? <p>Completa il tuo profilo per inviare una recensione.</p> :
             <form onSubmit={invia} className="grid gap-5">
