@@ -24,7 +24,7 @@ function PrimoPiano() {
   return <SiteLayout><section className="mx-auto max-w-4xl px-6 py-16">
     <Link to="/" hash="annunci" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground"><ArrowLeft className="h-4 w-4"/> Torna alla homepage</Link>
     <h1 className="mt-6 text-4xl font-bold md:text-5xl">Annunci in primo piano</h1>
-    <p className="mt-4 text-lg text-muted-foreground">Scopri tutte le opportunità di lavoro in evidenza nel settore educativo e sociale.</p>
+    <p className="mt-4 text-lg text-muted-foreground">Scopri tutte le opportunità di lavoro in evidenza nel settore educativo.</p>
     <div className="mt-8 rounded-2xl border border-border bg-card p-5">
       <h2 className="text-lg font-semibold">Filtra gli annunci</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
