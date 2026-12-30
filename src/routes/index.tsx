@@ -56,9 +56,10 @@ function Index() {
               <Link
                 key={to}
                 to={to}
-                className="group flex h-[84px] w-full min-w-0 items-center justify-start rounded-2xl border border-primary/20 bg-primary px-6 text-left font-sans text-lg font-bold leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[100px] sm:text-xl lg:px-8 lg:text-[1.4rem]"
+                className="group flex h-[84px] w-full min-w-0 items-center justify-between gap-3 rounded-2xl border border-primary/20 bg-primary px-6 text-left font-sans text-lg font-bold leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[100px] sm:text-xl lg:px-8 lg:text-[1.4rem]"
               >
                 <span className="min-w-0 whitespace-nowrap">{label}</span>
+                <ArrowRight aria-hidden="true" className="size-6 shrink-0 transition-transform group-hover:translate-x-1 lg:size-7" strokeWidth={1.75} />
               </Link>
             ))}
           </div>
