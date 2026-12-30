@@ -134,7 +134,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Non solo annunci di lavoro</p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-bold text-foreground md:text-4xl">Nuove opportunità. Nuove strade.</h2>
+            <h2 className="mt-3 max-w-2xl text-3xl font-bold text-foreground md:text-4xl">Nuove opportunità, nuove strade</h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Scopri le opportunità di volontariato in ambito educativo e metti la tua motivazione al servizio della comunità.</p>
             <div className="mt-6">
               <Link to="/volontariato" className={sectionCtaClass}><span>Esplora il volontariato</span><ArrowRight className="h-5 w-5 shrink-0" /></Link>
