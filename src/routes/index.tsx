@@ -47,7 +47,7 @@ function Index() {
             Il punto d'incontro tra chi lavora nell'educazione<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="relative z-20 mx-auto mt-10 grid w-full max-w-[41rem] md:mt-12 grid-cols-2 items-center gap-x-3 sm:gap-x-5">
+          <div className="relative z-20 mx-auto mt-16 grid w-full max-w-[41rem] md:mt-20 grid-cols-2 items-center gap-x-3 sm:gap-x-5">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: Megaphone },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: Search },
@@ -55,7 +55,7 @@ function Index() {
               <Link
                 key={to}
                 to={to}
-                className={`group flex h-[112px] w-full min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary px-2 text-center font-sans text-base font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#53634d] sm:grid sm:grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] sm:gap-2 sm:px-4 sm:text-left sm:text-lg lg:grid-cols-[2.5rem_minmax(0,1fr)_1.25rem] lg:gap-2 lg:px-3 xl:grid-cols-[3.25rem_minmax(0,1fr)_1.5rem] xl:gap-3 xl:px-5 ${to === "/pubblica-annuncio" ? "order-1" : "order-2"}`}
+                className={`group flex h-[112px] w-full min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary px-2 text-center font-sans text-lg font-bold leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#53634d] sm:grid sm:grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] sm:gap-2 sm:px-4 sm:text-left sm:text-xl lg:grid-cols-[2.5rem_minmax(0,1fr)_1.25rem] lg:gap-2 lg:px-3 xl:grid-cols-[3.25rem_minmax(0,1fr)_1.5rem] xl:gap-3 xl:px-5 ${to === "/pubblica-annuncio" ? "order-1" : "order-2"}`}
               >
                 <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center sm:size-11 xl:size-14">
                   <Icon className="size-9 xl:size-11" strokeWidth={1.65} />
