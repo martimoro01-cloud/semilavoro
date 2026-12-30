@@ -9,7 +9,7 @@ import { fetchAnnunci } from "@/lib/annunci-db";
 import { AnnuncioCard } from "@/routes/trova-lavoro.$area";
 
 export const Route = createFileRoute("/volontariato")({
-  head: () => ({ meta: [{ title: "Opportunità di volontariato — SEMI" }, { name: "description", content: "Scopri gli annunci di volontariato pubblicati dagli enti del terzo settore." }] }),
+  head: () => ({ meta: [{ title: "Opportunità di volontariato — SEMI" }, { name: "description", content: "Scopri gli annunci di volontariato pubblicati dagli enti in ambito educativo." }] }),
   component: Volontariato,
 });
 
@@ -29,7 +29,7 @@ function Volontariato() {
     <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground"><ArrowLeft className="h-4 w-4" /> Torna alla homepage</Link>
     <div className="mt-9 flex items-center gap-3"><HeartHandshake className="h-8 w-8 text-primary" /><p className="text-xs font-bold uppercase tracking-widest text-primary">Non solo annunci di lavoro</p></div>
     <h1 className="mt-4 text-4xl font-bold md:text-5xl">Opportunità di volontariato</h1>
-    <p className="mt-4 text-lg text-muted-foreground">Scopri le opportunità di volontariato proposte dagli enti del terzo settore. Per candidarti, allega una lettera motivazionale; puoi anche aggiungere un messaggio facoltativo.</p>
+    <p className="mt-4 text-lg text-muted-foreground">Scopri le opportunità di volontariato proposte dagli enti in ambito educativo. Per candidarti, allega una lettera motivazionale; puoi anche aggiungere un messaggio facoltativo.</p>
     <div className="mt-8 rounded-3xl border border-border bg-card p-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium">Località<select className={filtroClass} value={luogo} onChange={e => {setLuogo(e.target.value);setProvincia("");setPaese("");}}><option value="">Tutte le località</option><option value="italia">Italia</option><option value="estero">Estero</option></select></label>
