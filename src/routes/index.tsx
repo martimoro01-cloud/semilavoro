@@ -213,9 +213,9 @@ function Recensioni() {
             <h2 className="text-3xl font-bold md:text-4xl">Le vostre recensioni</h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">Racconta la tua esperienza con SEMI. Le recensioni vengono pubblicate subito dopo l’invio.</p>
           </div>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button className={sectionCtaClass} onClick={() => setAperto(v => !v)}><span>{aperto ? "Chiudi" : "Scrivi una recensione"}</span><ArrowRight className="h-5 w-5 shrink-0" /></Button>
-            <Link to="/recensioni" className={sectionCtaClass}><span>Leggi tutte le recensioni</span><ArrowRight className="h-5 w-5 shrink-0" /></Link>
+          <div className="mt-6 grid w-fit max-w-full grid-cols-1 gap-3 sm:grid-cols-2">
+            <Button className={`${sectionCtaClass} w-full justify-center text-center`} onClick={() => setAperto(v => !v)}><span>{aperto ? "Chiudi" : "Scrivi una recensione"}</span><ArrowRight className="h-5 w-5 shrink-0" /></Button>
+            <Link to="/recensioni" className={`${sectionCtaClass} w-full justify-center text-center`}><span>Leggi tutte le recensioni</span><ArrowRight className="h-5 w-5 shrink-0" /></Link>
           </div>
         </div>
         {messaggio && <p role="status" className="mt-5 rounded-xl border border-border p-4 text-sm">{messaggio}</p>}
