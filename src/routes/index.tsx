@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Il punto d'incontro tra chi lavora nel sociale e chi sta cercando proprio te.",
+          "Il punto d'incontro tra chi lavora nell'educazione e chi sta cercando proprio te.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -42,9 +42,9 @@ function Index() {
           <div className="absolute -left-48 top-12 h-[540px] w-[540px] rounded-full border-[70px] border-[#B8D7A8]/40" />
           <div className="absolute -right-56 -top-48 h-[680px] w-[680px] rounded-full border-[90px] border-[#E3AD57]/[0.16]" />
         </div>
-        <div className="relative mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-center px-6 py-16 text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
-          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.65rem,3vw,2.7rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-[#53634d]">
-            Il punto d'incontro tra chi lavora nel sociale<br className="hidden lg:block" />{" "}
+        <div className="relative mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-start px-6 pt-[clamp(3.5rem,12svh,7rem)] pb-16 text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
+          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(2rem,4vw,3.55rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-[#53634d]">
+            Il punto d'incontro tra chi lavora nell'educazione<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
           <div className="relative z-20 mx-auto mt-10 grid w-full max-w-[41rem] md:mt-12 grid-cols-2 items-center gap-x-3 sm:gap-x-5">
