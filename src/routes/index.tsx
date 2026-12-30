@@ -56,12 +56,9 @@ function Index() {
               <Link
                 key={to}
                 to={to}
-                className="group flex h-[84px] w-full min-w-0 items-center justify-center gap-3 rounded-2xl border border-primary/20 bg-primary px-3 text-center font-sans text-lg font-bold leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[100px] sm:text-xl lg:px-5 lg:text-[1.4rem]"
+                className="group flex h-[84px] w-full min-w-0 items-center justify-end rounded-2xl border border-primary/20 bg-primary px-6 text-right font-sans text-lg font-bold leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[100px] sm:text-xl lg:px-8 lg:text-[1.4rem]"
               >
                 <span className="min-w-0 whitespace-nowrap">{label}</span>
-                <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center transition-transform group-hover:translate-x-1 lg:size-7">
-                  <ArrowRight className="size-6 lg:size-7" strokeWidth={1.75} />
-                </span>
               </Link>
             ))}
           </div>
@@ -206,7 +203,7 @@ function Recensioni() {
             <p className="mt-3 max-w-2xl text-muted-foreground">Racconta la tua esperienza con SEMI. Le recensioni vengono pubblicate subito dopo l’invio.</p>
           </div>
           <div className="mt-6 grid w-fit max-w-full grid-cols-1 gap-3 sm:grid-cols-2">
-            <Button className={sectionCtaClass.replace("w-fit", "w-full").replace("justify-end", "justify-center").replace("text-right", "text-center")} onClick={() => setAperto(v => !v)}><span>{aperto ? "Chiudi" : "Scrivi una recensione"}</span><ArrowRight className="h-5 w-5 shrink-0" /></Button>
+            <button type="button" className={sectionCtaClass.replace("w-fit", "w-full").replace("justify-end", "justify-center").replace("text-right", "text-center")} onClick={() => setAperto(v => !v)} aria-expanded={aperto}><span>{aperto ? "Chiudi" : "Scrivi una recensione"}</span><ArrowRight className="h-5 w-5 shrink-0" /></button>
             <Link to="/recensioni" className={sectionCtaClass.replace("w-fit", "w-full").replace("justify-end", "justify-center").replace("text-right", "text-center")}><span>Leggi tutte le recensioni</span><ArrowRight className="h-5 w-5 shrink-0" /></Link>
           </div>
         </div>
