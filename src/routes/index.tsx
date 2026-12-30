@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "semi è il punto d'incontro tra chi lavora nel sociale e chi sta cercando proprio te. Pubblica un annuncio o trova lavoro in ambito educativo.",
+          "semi è il punto d'incontro tra chi lavora nell'educazione e chi sta cercando proprio te. Pubblica un annuncio o trova lavoro in ambito educativo.",
       },
       { property: "og:title", content: "semi — Il lavoro educativo cresce qui" },
       {
@@ -72,21 +72,21 @@ function Index() {
       </section>
 
       {/* Annunci in primo piano */}
-      <section id="annunci" className="scroll-mt-[5.3125rem] bg-[#f9e9bd] text-[#53634d] py-16 sm:scroll-mt-24 md:py-24">
-        <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
-          <div className="mx-auto max-w-3xl text-center">
-            <div>
-              <h2 className="text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Annunci in primo piano</h2>
-              <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#53634d] md:text-lg">Scopri le opportunità di lavoro nel settore educativo e sociale.</p>
-              <Link to="/annunci-in-primo-piano" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#53634d] px-6 py-3.5 text-sm font-medium text-[#f9e9bd] transition-colors hover:bg-[#53634d]/90">Vedi tutti gli annunci in primo piano <ArrowRight className="h-4 w-4"/></Link>
-            </div>
+      <section id="annunci" className="scroll-mt-24 bg-[#f9e9bd] py-20 md:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="text-3xl font-bold md:text-4xl">
+              <span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Opportunità selezionate</span>
+              Annunci in primo piano
+            </h2>
 
           </div>
-          <div className="mt-9 grid w-full gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {annunciInPrimoPiano.map((annuncio) => (
               <article
                 key={annuncio.id}
-                className="group flex flex-col rounded-2xl border border-[#53634d]/10 bg-background p-6 text-[#53634d] transition-all hover:-translate-y-1 hover:shadow-md"
+                className="group flex flex-col rounded-[2rem] border border-border bg-card p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10"
               >
                 <span className="inline-flex w-fit rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary-foreground">
                   {annuncio.area}
@@ -94,19 +94,19 @@ function Index() {
                 <h3 className="mt-4 flex-1 text-xl font-bold leading-snug">
                   {annuncio.titolo}
                 </h3>
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#53634d]">
+                <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 text-[#53634d]" />
+                    <MapPin className="h-4 w-4 text-primary" />
                     {annuncio.sede}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Clock className="h-4 w-4 text-[#53634d]" />
+                    <Clock className="h-4 w-4 text-primary" />
                     {annuncio.orario}
                   </span>
                 </div>
                 {(() => {
                   const area = areeDiIntervento.find(a => a.nome === annuncio.area);
-                  const className = "mt-6 flex h-9 w-9 items-center justify-center self-end rounded-full bg-primary/35 text-[#53634d] transition-transform group-hover:translate-x-1";
+                  const className = "mt-6 flex h-9 w-9 items-center justify-center self-end rounded-full bg-primary/15 text-primary transition-transform group-hover:translate-x-1";
                   return area ? (
                     <Link to="/trova-lavoro/$area" params={{ area: area.slug }} hash={`annuncio-${annuncio.id}`} aria-label={`Visualizza annuncio: ${annuncio.titolo}`} className={className}>
                       <ArrowRight className="h-4 w-4" />
@@ -119,39 +119,42 @@ function Index() {
                 })()}
               </article>
             ))}
-
+          </div>
+          <div className="mt-8 flex justify-center">
+            <Link to="/annunci-in-primo-piano" className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Vedi tutti gli annunci in primo piano <ArrowRight className="h-4 w-4"/></Link>
           </div>
         </div>
       </section>
-      <div aria-hidden="true" className="h-px w-full bg-[#53634d]" />
 
-      {/* Volontariato */}
-      <section className="bg-[#f9e9bd] py-16 md:py-24">
-        <div className="mx-auto w-full max-w-3xl px-6 text-center sm:px-10">
-
-          <div className="mx-auto">
-            <h2 className="mx-auto max-w-xl text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Nuove opportunità.<br className="hidden md:block"/> Nuove strade.</h2>
-            <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-[#53634d] md:text-lg">Scopri le opportunità di volontariato nel terzo settore e metti la tua motivazione al servizio della comunità.</p>
-            <Link to="/volontariato" className="mt-7 inline-flex items-center justify-center gap-3 rounded-full bg-[#53634d] px-6 py-4 font-medium text-[#f9e9bd] transition-colors hover:bg-[#53634d]/90"><HeartHandshake className="h-5 w-5" /> Esplora il volontariato <ArrowRight className="h-5 w-5" /></Link>
+      {/* Concorsi e bandi */}
+      <section className="border-t border-[#53634d] bg-[#f9e9bd] py-20 md:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_auto]">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Non solo annunci di lavoro</p>
+            <h2 className="mt-3 max-w-2xl text-4xl font-bold leading-tight md:text-5xl">Nuove opportunità. <span className="font-display italic text-primary">Nuove strade.</span></h2>
+            <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">Scopri le opportunità di volontariato in ambito educativo e metti la tua motivazione al servizio della comunità.</p>
           </div>
+          <Link to="/volontariato" className="inline-flex items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground transition-transform hover:-translate-y-1"><HeartHandshake className="h-5 w-5" /> Esplora il volontariato <ArrowRight className="h-5 w-5" /></Link>
         </div>
       </section>
-      <div aria-hidden="true" className="h-px w-full bg-[#53634d]" />
-
       {/* Recensioni della comunità, pubblicate immediatamente */}
       <Recensioni />
-      <div aria-hidden="true" className="h-px w-full bg-[#53634d]" />
-
+      
       {/* Contatti */}
-      <section id="contatti" className="scroll-mt-[5.3125rem] bg-[#f9e9bd] py-16 sm:scroll-mt-24 md:py-24">
-        <div className="mx-auto w-full max-w-3xl px-6 text-center sm:px-10">
-
-          <div className="mx-auto">
-            <h2 className="text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Contatti</h2>
-            <h3 className="mt-5 text-xl font-medium text-[#53634d]">Hai domande?</h3>
-            <p className="mt-2 text-base leading-relaxed text-[#53634d] md:text-lg">Scrivici per informazioni, supporto o segnalazioni.</p>
-            <a href="mailto:info@semilavoro.it" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#53634d] px-6 py-3.5 font-medium text-[#f9e9bd] transition-colors hover:bg-[#53634d]/90">
-              <Mail className="h-4 w-4" /> info@semilavoro.it
+      <section id="contatti" className="scroll-mt-24 border-t border-[#53634d] bg-[#f9e9bd] py-20 md:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="text-3xl font-bold md:text-4xl"><span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Restiamo in contatto</span>Contatti</h2>
+          <div className="mt-8 max-w-xl rounded-3xl border border-border bg-card p-7">
+            <h3 className="text-xl font-bold">Hai domande?</h3>
+            <p className="mt-2 text-muted-foreground">
+              Scrivici per informazioni, supporto o segnalazioni.
+            </p>
+            <a
+              href="mailto:info@semilavoro.it"
+              className="mt-5 inline-flex items-center gap-2 font-semibold text-primary underline"
+            >
+              <Mail className="h-4 w-4" />
+              info@semilavoro.it
             </a>
           </div>
         </div>
@@ -198,41 +201,41 @@ function Recensioni() {
     void refetch();
   }
   return (
-    <section id="dicono-di-noi" className="scroll-mt-[5.3125rem] bg-[#f9e9bd] text-[#53634d] py-16 sm:scroll-mt-24 md:py-24">
-      <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
-        <div className="mx-auto max-w-3xl text-center">
+    <section id="dicono-di-noi" className="scroll-mt-24 border-t border-[#53634d] bg-[#f9e9bd] py-20 md:py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <h2 className="text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.12] tracking-[-0.04em] text-[#53634d]">Le vostre recensioni</h2>
-            <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-[#53634d] md:text-lg">Racconta la tua esperienza con SEMI. Le recensioni vengono pubblicate subito dopo l’invio.</p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <Button className="h-auto rounded-full bg-[#53634d] px-6 py-3.5 font-medium text-[#f9e9bd] hover:bg-[#53634d]/90" onClick={() => setAperto(v => !v)}>{aperto ? "Chiudi" : "Scrivi una recensione"}</Button>
-              <Link to="/recensioni" className="inline-flex items-center gap-2 rounded-full bg-[#53634d] px-5 py-3 text-sm font-medium text-[#f9e9bd] transition-colors hover:bg-[#53634d]/90">Leggi tutte le recensioni <ArrowRight className="h-4 w-4"/></Link>
-            </div>
+            <span className="mb-3 block text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Le esperienze della comunità</span>
+            <h2 className="text-3xl font-bold md:text-4xl">Le vostre recensioni</h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground">Racconta la tua esperienza con SEMI. Le recensioni vengono pubblicate subito dopo l’invio.</p>
           </div>
-
+          <Button className="rounded-full" onClick={() => setAperto(v => !v)}>{aperto ? "Chiudi" : "Scrivi una recensione"}</Button>
         </div>
-        {messaggio && <p role="status" className="mt-5 rounded-xl border border-[#53634d]/30 p-4 text-sm">{messaggio}</p>}
+        {messaggio && <p role="status" className="mt-5 rounded-xl border border-border p-4 text-sm">{messaggio}</p>}
         {aperto && (
-          <div className="mx-auto mt-8 w-full max-w-2xl rounded-3xl border border-border bg-background p-6 text-[#53634d] sm:p-8">
-            {!user ? <p>Per lasciare una recensione, <Link to="/auth" className="font-semibold text-[#53634d] underline">accedi o registrati</Link> al tuo account.</p> :
+          <div className="mt-8 max-w-2xl rounded-3xl border border-border bg-background p-6 sm:p-8">
+            {!user ? <p>Per lasciare una recensione, <Link to="/auth" className="font-semibold text-primary underline">accedi o registrati</Link> al tuo account.</p> :
             tipo !== "educatore" && tipo !== "servizio" ? <p>Completa il tuo profilo per inviare una recensione.</p> :
             <form onSubmit={invia} className="grid gap-5">
-              <div><label htmlFor="review-name" className="text-sm font-semibold">Nome da mostrare *</label><input id="review-name" name="nome" required minLength={2} maxLength={100} className="mt-2 w-full rounded-xl border border-input bg-[#f9e9bd] px-4 py-3" placeholder="Il tuo nome o nome del servizio" /></div>
-              <fieldset><legend className="text-sm font-semibold">Valutazione *</legend><div className="mt-2 flex gap-2">{[1,2,3,4,5].map(n => <button key={n} type="button" onClick={() => setValutazione(n)} aria-label={`${n} stelle`} aria-pressed={valutazione === n} className="rounded-lg p-1 focus-visible:outline-2 focus-visible:outline-[#53634d]"><Star className={`h-7 w-7 ${n <= valutazione ? "fill-primary text-primary" : "text-primary"}`} /></button>)}</div></fieldset>
+              <div><label htmlFor="review-name" className="text-sm font-semibold">Nome da mostrare *</label><input id="review-name" name="nome" required minLength={2} maxLength={100} className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3" placeholder="Il tuo nome o nome del servizio" /></div>
+              <fieldset><legend className="text-sm font-semibold">Valutazione *</legend><div className="mt-2 flex gap-2">{[1,2,3,4,5].map(n => <button key={n} type="button" onClick={() => setValutazione(n)} aria-label={`${n} stelle`} aria-pressed={valutazione === n} className="rounded-lg p-1 focus-visible:outline-2 focus-visible:outline-primary"><Star className={`h-7 w-7 ${n <= valutazione ? "fill-primary text-primary" : "text-muted-foreground"}`} /></button>)}</div></fieldset>
               <div><label htmlFor="review-text" className="text-sm font-semibold">La tua esperienza *</label><textarea id="review-text" name="testo" required minLength={20} maxLength={1200} rows={5} className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3" placeholder="Che cosa hai apprezzato? Cosa potremmo migliorare?" /></div>
-              <p className="text-xs text-[#53634d]">La recensione sarà pubblicata immediatamente. Non inserire dati personali di altre persone.</p>
-              <Button type="submit" disabled={sending} className="w-fit rounded-full bg-[#53634d] text-[#f9e9bd] hover:bg-[#53634d]/90">{sending ? "Invio in corso..." : "Invia recensione"}</Button>
+              <p className="text-xs text-muted-foreground">La recensione sarà pubblicata immediatamente. Non inserire dati personali di altre persone.</p>
+              <Button type="submit" disabled={sending} className="w-fit rounded-full">{sending ? "Invio in corso..." : "Invia recensione"}</Button>
             </form>}
           </div>
         )}
-        {isError && <p className="mt-8 text-sm text-[#53634d]">Le recensioni non sono ancora disponibili.</p>}
-        {!isError && recensioni.length === 0 && <div className="mt-9 rounded-3xl border border-dashed border-[#53634d]/30 p-8 text-center text-[#53634d]">Non ci sono ancora recensioni pubblicate. La tua potrebbe essere la prima!</div>}
-        <div className="mt-9 grid w-full gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {recensioni.map(r => <article key={r.id} className="flex flex-col rounded-2xl border border-border/75 bg-background p-6 text-[#53634d]">
-            <div className="flex gap-1" aria-label={`${r.valutazione} stelle su 5`}>{[1,2,3,4,5].map(n => <Star key={n} className={`h-4 w-4 ${n <= r.valutazione ? "fill-primary text-primary" : "text-primary/35"}`} />)}</div>
-            <p className="mt-5 flex-1 whitespace-pre-line leading-relaxed text-[#53634d]">{r.testo}</p>
-            <div className="mt-6 border-t border-border pt-4"><p className="font-semibold text-primary">{r.nome}</p><p className="text-xs text-[#53634d]">{r.ruolo === "servizio" ? "Servizio educativo" : "Educatore / operatore"}</p></div>
+        {isError && <p className="mt-8 text-sm text-muted-foreground">Le recensioni non sono ancora disponibili.</p>}
+        {!isError && recensioni.length === 0 && <div className="mt-9 rounded-3xl border border-dashed border-border p-8 text-center text-muted-foreground">Non ci sono ancora recensioni pubblicate. La tua potrebbe essere la prima!</div>}
+        <div className="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {recensioni.map(r => <article key={r.id} className="flex flex-col rounded-3xl border border-border bg-card p-7 shadow-sm">
+            <div className="flex gap-1" aria-label={`${r.valutazione} stelle su 5`}>{[1,2,3,4,5].map(n => <Star key={n} className={`h-4 w-4 ${n <= r.valutazione ? "fill-primary text-primary" : "text-muted-foreground/30"}`} />)}</div>
+            <p className="mt-5 flex-1 whitespace-pre-line leading-relaxed text-foreground">{r.testo}</p>
+            <div className="mt-6 border-t border-border pt-4"><p className="font-semibold">{r.nome}</p><p className="text-xs text-muted-foreground">{r.ruolo === "servizio" ? "Servizio educativo" : "Educatore / operatore"}</p></div>
           </article>)}
+        </div>
+        <div className="mt-8 flex justify-center">
+          <Link to="/recensioni" className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Leggi tutte le recensioni <ArrowRight className="h-4 w-4"/></Link>
         </div>
       </div>
     </section>
