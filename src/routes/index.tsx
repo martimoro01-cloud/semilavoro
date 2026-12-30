@@ -56,7 +56,7 @@ function Index() {
               <Link
                 key={to}
                 to={to}
-                className="group flex h-[84px] w-full min-w-0 items-center justify-center gap-3 rounded-2xl border border-primary/20 bg-primary px-3 text-center font-sans text-lg font-normal uppercase leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[100px] sm:text-xl lg:px-5 lg:text-[1.4rem]"
+                className="group flex h-[84px] w-full min-w-0 items-center justify-center gap-3 rounded-2xl border border-primary/20 bg-primary px-3 text-center font-sans text-lg font-bold leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[100px] sm:text-xl lg:px-5 lg:text-[1.4rem]"
               >
                 <span className="min-w-0 whitespace-nowrap">{label}</span>
                 <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center transition-transform group-hover:translate-x-1 lg:size-7">
@@ -151,7 +151,7 @@ function Index() {
             Scrivici per informazioni, supporto o segnalazioni.
           </p>
           <a href="mailto:info@semilavoro.it" className="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-black transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-            info@semilavoro.it <Mail className="h-5 w-5 shrink-0" />
+            <Mail className="h-5 w-5 shrink-0" /> info@semilavoro.it
           </a>
         </div>
       </section>
