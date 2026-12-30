@@ -44,7 +44,7 @@ function Index() {
         <img src={educationPhotoArt} alt="" aria-hidden="true" fetchPriority="high" decoding="async" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#181d17]/60" />
         <div className="relative mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-center px-6 py-16 text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
-          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(2rem,4vw,3.55rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-[#f9e9bd] drop-shadow-sm">
+          <h1 className="relative z-10 mx-auto w-full max-w-5xl text-center text-[clamp(1.8rem,3.5vw,3.15rem)] font-semibold leading-[1.16] tracking-[-0.045em] text-[#f9e9bd] drop-shadow-sm">
             Il punto d'incontro tra chi lavora nell'educazione<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
@@ -56,7 +56,7 @@ function Index() {
               <Link
                 key={to}
                 to={to}
-                className="group flex h-[84px] w-full min-w-0 items-center justify-end rounded-2xl border border-primary/20 bg-primary px-6 text-right font-sans text-lg font-bold leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[100px] sm:text-xl lg:px-8 lg:text-[1.4rem]"
+                className="group flex h-[84px] w-full min-w-0 items-center justify-start rounded-2xl border border-primary/20 bg-primary px-6 text-left font-sans text-lg font-bold leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[100px] sm:text-xl lg:px-8 lg:text-[1.4rem]"
               >
                 <span className="min-w-0 whitespace-nowrap">{label}</span>
               </Link>
