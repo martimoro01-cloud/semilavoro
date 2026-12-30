@@ -71,8 +71,8 @@
 }
 
 @theme {
-  --font-display: "Fraunces", "Georgia", serif;
-  --font-sans: "Nunito Sans", "Segoe UI", sans-serif;
+  --font-display: "Inter", "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Segoe UI", sans-serif;
 }
 
 @layer base {
@@ -86,7 +86,7 @@
     font-family: var(--font-sans);
   }
 
-  h1, h2, h3 {
+  h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
   }
 }

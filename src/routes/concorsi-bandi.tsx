@@ -15,7 +15,7 @@ const dateIt = (value: string) => new Date(value).toLocaleDateString("it-IT", { 
 const isExpired = (value: string) => new Date(value).getTime() < Date.now();
 
 export const Route = createFileRoute("/concorsi-bandi")({
-  head: () => ({ meta: [{ title: "Concorsi e bandi — SEMI" }, { name: "description", content: "Concorsi pubblici, avvisi e bandi per il settore educativo e sociale: filtra per territorio e scadenza." }] }),
+  head: () => ({ meta: [{ title: "Concorsi e bandi — SEMI" }, { name: "description", content: "Concorsi pubblici, avvisi e bandi per il settore educativo: filtra per territorio e scadenza." }] }),
   component: ConcorsiBandi,
 });
 
@@ -83,7 +83,7 @@ function ConcorsiBandi() {
         <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> Torna alla homepage</Link>
         <p className="mt-10 text-xs font-bold uppercase tracking-[0.2em] text-primary">Opportunità, selezioni e finanziamenti</p>
         <h1 className="mt-3 max-w-3xl text-5xl font-bold leading-tight md:text-7xl">Concorsi <span className="font-display italic text-primary">&</span> bandi.</h1>
-        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">Scopri le opportunità per chi lavora nell'educazione e nel sociale. Consulta sempre il testo ufficiale prima di candidarti.</p>
+        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">Scopri le opportunità per chi lavora nell'educazione. Consulta sempre il testo ufficiale prima di candidarti.</p>
       </div>
     </section>
     <section className="mx-auto max-w-6xl px-6 py-12 md:py-16">

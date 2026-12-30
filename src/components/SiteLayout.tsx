@@ -69,7 +69,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             type="button"
             aria-label="Apri il menu"
             onClick={() => setMenuOpen(true)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-secondary"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/20 bg-primary text-primary-foreground transition-colors hover:bg-primary/90"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -99,7 +99,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 )}
               </>
             ) : (
-              <Link to={accountTo} className="rounded-full border border-border px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-secondary sm:px-5 sm:text-sm">{accountLabel}</Link>
+              <Link to={accountTo} className="rounded-full border border-primary/20 bg-primary px-3 py-2 font-sans text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 sm:px-5">{accountLabel}</Link>
             )}
           </div>
         </div>
@@ -149,7 +149,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <main>{children}</main>
+      <main className="bg-[#f9e9bd]">{children}</main>
 
       {/* Footer */}
       <footer className="border-t border-border py-10">
