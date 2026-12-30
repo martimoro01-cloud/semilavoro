@@ -57,14 +57,14 @@ function Index() {
               <Link
                 key={to}
                 to={to}
-                className="group grid h-[84px] w-full min-w-0 grid-cols-[2.5rem_minmax(0,1fr)_1.25rem] items-center gap-2 rounded-2xl border border-primary/20 bg-primary px-3 text-left font-sans text-base font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#53634d] sm:h-[100px] sm:px-3 lg:grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] lg:gap-3 lg:px-5 lg:text-xl"
+                className="group grid h-[84px] w-full min-w-0 grid-cols-[2.5rem_minmax(0,1fr)_1.5rem] items-center gap-2 rounded-2xl border border-primary/20 bg-primary px-3 text-left font-sans text-base font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#53634d] sm:h-[100px] sm:px-3 lg:grid-cols-[3.25rem_minmax(0,1fr)_1.75rem] lg:gap-3 lg:px-5 lg:text-xl"
               >
                 <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center lg:size-[3.25rem]">
                   <img src={icon} alt="" width={128} height={128} className="size-10 object-contain lg:size-[3.25rem]" />
                 </span>
                 <span className="min-w-0 whitespace-nowrap">{label}</span>
-                <span aria-hidden="true" className="grid size-5 place-items-center transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="size-5" strokeWidth={1.75} />
+                <span aria-hidden="true" className="grid size-6 place-items-center transition-transform group-hover:translate-x-1 lg:size-7">
+                  <ArrowRight className="size-6 lg:size-7" strokeWidth={1.75} />
                 </span>
               </Link>
             ))}
