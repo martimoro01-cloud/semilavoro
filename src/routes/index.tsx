@@ -151,7 +151,7 @@ function Index() {
         <img src={contactPhotoArt} alt="" aria-hidden="true" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center] sm:object-center" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#181d17]/65" />
         <div className="relative mx-auto flex min-h-[24rem] max-w-6xl flex-col items-center justify-center px-6 py-16 text-center sm:min-h-[28rem] md:py-24">
-          <h2 className="text-3xl font-bold text-white md:text-4xl"><span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#c0d5ad]">Restiamo in contatto</span>Contatti</h2>
+          <h2 className="text-3xl font-bold text-white md:text-4xl"><span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Restiamo in contatto</span>Contatti</h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/95 md:text-lg">
             Scrivici per informazioni, supporto o segnalazioni.
           </p>
