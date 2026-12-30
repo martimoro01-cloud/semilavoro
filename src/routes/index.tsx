@@ -9,7 +9,6 @@ import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
 import { contactPhotoArt } from "@/assets/contact-photo";
 import { educationPhotoArt } from "@/assets/education-photo";
-import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
 import { MapPin, Clock, ArrowRight, Mail, Star } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -51,19 +50,16 @@ function Index() {
           </h1>
           <div className="relative z-20 mx-auto mt-12 grid w-full max-w-[23rem] grid-cols-1 items-center gap-3 sm:max-w-[46rem] sm:grid-cols-2 sm:gap-5 md:mt-16">
             {([
-              { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
-              { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
-            ] as const).map(({ to, label, icon }) => (
+              { to: "/pubblica-annuncio", label: "Pubblica annuncio" },
+              { to: "/trova-lavoro", label: "Trova lavoro" },
+            ] as const).map(({ to, label }) => (
               <Link
                 key={to}
                 to={to}
-                className="group grid h-[84px] w-full min-w-0 grid-cols-[2.5rem_minmax(0,1fr)_1.5rem] items-center gap-2 rounded-2xl border border-primary/20 bg-primary px-3 text-left font-sans text-base font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#53634d] sm:h-[100px] sm:px-3 lg:grid-cols-[3.25rem_minmax(0,1fr)_1.75rem] lg:gap-3 lg:px-5 lg:text-xl"
+                className="group flex h-[84px] w-full min-w-0 items-center justify-center gap-3 rounded-2xl border border-primary/20 bg-primary px-3 text-center font-sans text-lg font-normal uppercase leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-[100px] sm:text-xl lg:px-5 lg:text-[1.4rem]"
               >
-                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center lg:size-[3.25rem]">
-                  <img src={icon} alt="" width={128} height={128} className="size-10 object-contain lg:size-[3.25rem]" />
-                </span>
                 <span className="min-w-0 whitespace-nowrap">{label}</span>
-                <span aria-hidden="true" className="grid size-6 place-items-center transition-transform group-hover:translate-x-1 lg:size-7">
+                <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center transition-transform group-hover:translate-x-1 lg:size-7">
                   <ArrowRight className="size-6 lg:size-7" strokeWidth={1.75} />
                 </span>
               </Link>
