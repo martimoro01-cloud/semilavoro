@@ -9,7 +9,8 @@ import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
 import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
-import { heroBridgeArt, jobsArt, volunteerArt, reviewsArt, contactArt } from "@/assets/home-illustrations-v2";
+import { jobsArt, volunteerArt, reviewsArt, contactArt } from "@/assets/home-illustrations-v2";
+import { heroPhotoArt } from "@/assets/hero-photo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,13 +39,15 @@ function Index() {
   return (
     <SiteLayout>
       {/* Hero — editorial composition */}
-      <section className="relative isolate overflow-hidden bg-[#f9e9bd]">
-        <div className="mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-start px-6 pt-[clamp(2rem,4.5svh,3rem)] pb-[clamp(2rem,6svh,4rem)] text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
-          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.65rem,3vw,2.7rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-[#53634d]">
+      <section className="relative isolate overflow-hidden bg-[#353e32]">
+        <img src={heroPhotoArt} alt="" aria-hidden="true" fetchPriority="high" decoding="async" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[84%_center] sm:object-center" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#151a15]/55" />
+        <div className="relative mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-center px-6 py-16 text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
+          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(1.9rem,3.8vw,3.5rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-[#fff6dd] drop-shadow-sm">
             Il punto d'incontro tra chi lavora nel sociale<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="relative z-20 mx-auto mt-[clamp(2.75rem,8svh,5rem)] grid w-full max-w-[41rem] grid-cols-2 items-center gap-x-3 sm:gap-x-5">
+          <div className="relative z-20 mx-auto mt-10 grid w-full max-w-[41rem] md:mt-12 grid-cols-2 items-center gap-x-3 sm:gap-x-5">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
@@ -63,9 +66,6 @@ function Index() {
                 </span>
               </Link>
             ))}
-          </div>
-          <div aria-hidden="true" className="pointer-events-none relative z-0 -mx-4 mt-[clamp(0.75rem,2svh,1.5rem)] flex w-[calc(100%+2rem)] max-w-7xl flex-1 items-center justify-center sm:mx-auto sm:w-full">
-            <img src={heroBridgeArt} alt="" className="h-auto max-h-[clamp(14rem,46svh,28rem)] w-full select-none object-contain object-bottom" />
           </div>
         </div>
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px w-full bg-[#53634d]" />
