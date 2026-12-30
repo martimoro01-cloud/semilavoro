@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const sectionCtaClass = "inline-flex h-14 w-full max-w-[22rem] items-center justify-between gap-3 rounded-full bg-primary px-5 text-left text-sm font-semibold leading-tight text-black transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#53634d] sm:w-[22rem]";
+const sectionCtaClass = "inline-flex min-h-11 w-fit max-w-full items-center justify-end gap-2 rounded-full bg-primary px-5 py-3 text-right text-sm font-semibold leading-tight text-black transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#53634d]";
 
 function Index() {
   const { data: annunciInPrimoPiano = [] } = useQuery({ queryKey: ["annunci", "primo-piano"], queryFn: () => fetchAnnunci({ primoPiano: true }) });
