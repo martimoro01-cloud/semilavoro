@@ -128,8 +128,8 @@ function Index() {
       <section className="border-t border-[#53634d] bg-[#f9e9bd] py-20 md:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_auto]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Non solo annunci di lavoro</p>
-            <h2 className="mt-3 max-w-2xl text-4xl font-bold leading-tight md:text-5xl">Nuove opportunità. <span className="font-display italic text-primary">Nuove strade.</span></h2>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Non solo annunci di lavoro</p>
+            <h2 className="mt-3 max-w-2xl text-3xl font-bold text-foreground md:text-4xl">Nuove opportunità. Nuove strade.</h2>
             <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">Scopri le opportunità di volontariato in ambito educativo e metti la tua motivazione al servizio della comunità.</p>
           </div>
           <Link to="/volontariato" className="inline-flex items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground transition-transform hover:-translate-y-1"><HeartHandshake className="h-5 w-5" /> Esplora il volontariato <ArrowRight className="h-5 w-5" /></Link>
@@ -140,11 +140,10 @@ function Index() {
       
       {/* Contatti */}
       <section id="contatti" className="scroll-mt-24 border-t border-[#53634d] bg-[#f9e9bd] py-20 md:py-24">
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-6xl px-6 text-center">
           <h2 className="text-3xl font-bold md:text-4xl"><span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Restiamo in contatto</span>Contatti</h2>
-          <div className="mt-8 max-w-xl rounded-3xl border border-border bg-card p-7">
-            <h3 className="text-xl font-bold">Hai domande?</h3>
-            <p className="mt-2 text-muted-foreground">
+          <div className="mx-auto mt-8 max-w-xl rounded-3xl border border-border bg-card p-7">
+            <p className="text-muted-foreground">
               Scrivici per informazioni, supporto o segnalazioni.
             </p>
             <a
