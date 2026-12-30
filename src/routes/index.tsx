@@ -7,7 +7,7 @@ import { areeDiIntervento } from "@/lib/annunci";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
-import { Megaphone, Search, MapPin, Clock, ArrowRight, Mail, Star, HeartHandshake } from "lucide-react";
+import { Megaphone, Search, MapPin, Clock, ArrowRight, Mail, Star } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,6 +30,8 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
+
+const sectionCtaClass = "inline-flex h-14 w-full max-w-[22rem] items-center justify-between gap-3 rounded-full bg-primary px-5 text-left text-sm font-semibold leading-tight text-black transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#53634d] sm:w-[22rem]";
 
 function Index() {
   const { data: annunciInPrimoPiano = [] } = useQuery({ queryKey: ["annunci", "primo-piano"], queryFn: () => fetchAnnunci({ primoPiano: true }) });
@@ -74,12 +76,15 @@ function Index() {
       {/* Annunci in primo piano */}
       <section id="annunci" className="scroll-mt-24 bg-[#f9e9bd] py-20 md:py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
             <h2 className="text-3xl font-bold md:text-4xl">
               <span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Opportunità selezionate</span>
               Annunci in primo piano
             </h2>
-            <Link to="/annunci-in-primo-piano" className="ml-auto inline-flex shrink-0 items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Vedi tutti gli annunci in primo piano <ArrowRight className="h-4 w-4"/></Link>
+            <p className="mt-3 max-w-2xl text-muted-foreground">Scopri le opportunità di lavoro nel settore educativo.</p>
+            <div className="mt-6">
+              <Link to="/annunci-in-primo-piano" className={sectionCtaClass}><span>Vedi tutti gli annunci in primo piano</span><ArrowRight className="h-5 w-5 shrink-0" /></Link>
+            </div>
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -126,13 +131,15 @@ function Index() {
 
       {/* Concorsi e bandi */}
       <section className="border-t border-[#53634d] bg-[#f9e9bd] py-20 md:py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[1fr_auto]">
+        <div className="mx-auto max-w-6xl px-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Non solo annunci di lavoro</p>
             <h2 className="mt-3 max-w-2xl text-3xl font-bold text-foreground md:text-4xl">Nuove opportunità. Nuove strade.</h2>
-            <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">Scopri le opportunità di volontariato in ambito educativo e metti la tua motivazione al servizio della comunità.</p>
+            <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Scopri le opportunità di volontariato in ambito educativo e metti la tua motivazione al servizio della comunità.</p>
+            <div className="mt-6">
+              <Link to="/volontariato" className={sectionCtaClass}><span>Esplora il volontariato</span><ArrowRight className="h-5 w-5 shrink-0" /></Link>
+            </div>
           </div>
-          <Link to="/volontariato" className="inline-flex items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 font-bold text-primary-foreground transition-transform hover:-translate-y-1"><HeartHandshake className="h-5 w-5" /> Esplora il volontariato <ArrowRight className="h-5 w-5" /></Link>
         </div>
       </section>
       {/* Recensioni della comunità, pubblicate immediatamente */}
@@ -200,15 +207,15 @@ function Recensioni() {
   return (
     <section id="dicono-di-noi" className="scroll-mt-24 border-t border-[#53634d] bg-[#f9e9bd] py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-wrap items-end justify-between gap-5">
+        <div>
           <div>
             <span className="mb-3 block text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Le esperienze della comunità</span>
             <h2 className="text-3xl font-bold md:text-4xl">Le vostre recensioni</h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">Racconta la tua esperienza con SEMI. Le recensioni vengono pubblicate subito dopo l’invio.</p>
           </div>
-          <div className="ml-auto flex flex-wrap items-center justify-end gap-3">
-            <Button className="rounded-full" onClick={() => setAperto(v => !v)}>{aperto ? "Chiudi" : "Scrivi una recensione"}</Button>
-            <Link to="/recensioni" className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Leggi tutte le recensioni <ArrowRight className="h-4 w-4"/></Link>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Button className={sectionCtaClass} onClick={() => setAperto(v => !v)}><span>{aperto ? "Chiudi" : "Scrivi una recensione"}</span><ArrowRight className="h-5 w-5 shrink-0" /></Button>
+            <Link to="/recensioni" className={sectionCtaClass}><span>Leggi tutte le recensioni</span><ArrowRight className="h-5 w-5 shrink-0" /></Link>
           </div>
         </div>
         {messaggio && <p role="status" className="mt-5 rounded-xl border border-border p-4 text-sm">{messaggio}</p>}
