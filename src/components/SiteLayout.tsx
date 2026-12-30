@@ -71,7 +71,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             onClick={() => setMenuOpen(true)}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-transparent bg-primary/15 text-primary transition-colors hover:bg-primary/25"
           >
-            <Menu className="h-5 w-5" />
+            <Menu className="h-5 w-5" strokeWidth={2.5} />
           </button>
           <div className="flex items-center justify-center"><Logo /></div>
           <div className="relative ml-auto justify-self-end">
@@ -99,7 +99,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 )}
               </>
             ) : (
-              <Link to={accountTo} className="rounded-full border border-transparent bg-primary/15 px-3 py-2 font-sans text-sm font-bold text-primary transition-colors hover:bg-primary/25 sm:px-5">{accountLabel}</Link>
+              <Link to={accountTo} className="rounded-full border border-transparent bg-primary/15 px-3 py-2 font-sans text-sm font-bold text-foreground transition-colors hover:bg-primary/25 sm:px-5">{accountLabel}</Link>
             )}
           </div>
         </div>
@@ -130,18 +130,18 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   key={item.label}
                   href={item.to}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+                  className="flex items-center gap-3 rounded-xl px-4 py-3 font-sans text-sm font-bold text-foreground transition-colors hover:bg-secondary"
                 >
-                  <item.icon className="h-4 w-4 text-primary" />
+                  <item.icon className="h-4 w-4 text-primary" strokeWidth={2.5} />
                   {item.label}
                 </a>
               ))}
               <Link
                 to={accountTo}
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-left font-sans text-sm font-bold text-foreground transition-colors hover:bg-secondary"
               >
-                <LogIn className="h-4 w-4 text-primary" />
+                <LogIn className="h-4 w-4 text-primary" strokeWidth={2.5} />
                 {accountLabel}
               </Link>
             </nav>
