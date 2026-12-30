@@ -7,6 +7,7 @@ import { areeDiIntervento } from "@/lib/annunci";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
+import { contactPhotoArt } from "@/assets/contact-photo";
 import { Megaphone, Search, MapPin, Clock, ArrowRight, Mail, Star } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -146,21 +147,17 @@ function Index() {
       <Recensioni />
       
       {/* Contatti */}
-      <section id="contatti" className="scroll-mt-24 border-t border-[#53634d] bg-[#f9e9bd] py-20 md:py-24">
-        <div className="mx-auto max-w-6xl px-6 text-center">
-          <h2 className="text-3xl font-bold md:text-4xl"><span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Restiamo in contatto</span>Contatti</h2>
-          <div className="mx-auto mt-8 max-w-xl rounded-3xl border border-border bg-card p-7">
-            <p className="text-muted-foreground">
-              Scrivici per informazioni, supporto o segnalazioni.
-            </p>
-            <a
-              href="mailto:info@semilavoro.it"
-              className="mt-5 inline-flex items-center gap-2 font-semibold text-primary underline"
-            >
-              <Mail className="h-4 w-4" />
-              info@semilavoro.it
-            </a>
-          </div>
+      <section id="contatti" className="relative isolate overflow-hidden scroll-mt-24 border-t border-[#53634d] bg-[#353e32]">
+        <img src={contactPhotoArt} alt="" aria-hidden="true" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center] sm:object-center" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#181d17]/65" />
+        <div className="relative mx-auto flex min-h-[24rem] max-w-6xl flex-col items-center justify-center px-6 py-16 text-center sm:min-h-[28rem] md:py-24">
+          <h2 className="text-3xl font-bold text-white md:text-4xl"><span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-primary">Restiamo in contatto</span>Contatti</h2>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/95 md:text-lg">
+            Scrivici per informazioni, supporto o segnalazioni.
+          </p>
+          <a href="mailto:info@semilavoro.it" className="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-black transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            info@semilavoro.it <Mail className="h-5 w-5 shrink-0" />
+          </a>
         </div>
       </section>
     </SiteLayout>
