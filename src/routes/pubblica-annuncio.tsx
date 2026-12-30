@@ -17,7 +17,7 @@ export const Route = createFileRoute("/pubblica-annuncio")({
       {
         name: "description",
         content:
-          "Pubblica il tuo annuncio di lavoro in ambito educativo e raggiungi educatori e operatori del sociale.",
+          "Pubblica il tuo annuncio di lavoro in ambito educativo e raggiungi educatori e operatori del settore educativo.",
       },
       { property: "og:title", content: "Pubblica un annuncio — semi" },
       {
@@ -149,7 +149,7 @@ function PubblicaAnnuncio() {
           </fieldset>
           <div>
             <label htmlFor="servizio" className={labelClass}>Nome del servizio *</label>
-            <input id="servizio" name="servizio" defaultValue={esistente?.servizio} required placeholder="Es. Cooperativa sociale La Rondine" className={inputClass} />
+            <input id="servizio" name="servizio" defaultValue={esistente?.servizio} required placeholder="Es. Cooperativa educativa La Rondine" className={inputClass} />
           </div>
           <div>
             <label htmlFor="area" className={labelClass}>Area di intervento *</label>
