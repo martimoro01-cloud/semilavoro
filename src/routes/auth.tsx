@@ -308,7 +308,7 @@ function AuthPage() {
                   <UserPlus className="h-5 w-5 text-primary" />
                 )}
 
-                <h1 className="text-2xl font-bold">
+                <h1 className={mode === "login" ? "font-sans text-2xl font-extrabold" : "text-2xl font-bold"}>
                   {mode === "login" ? "Accedi" : "Registrati"}
                 </h1>
               </div>
@@ -481,10 +481,10 @@ function AuthPage() {
                 <Button
                   type="submit"
                   disabled={busy}
-                  className="w-full rounded-xl py-5 shadow-none"
+                  className={mode === "login" ? "min-h-11 w-full rounded-full bg-primary px-5 py-3 font-sans text-base font-bold text-black shadow-none hover:bg-primary/90 [&_svg]:size-5" : "w-full rounded-xl py-5 shadow-none"}
                 >
                   {mode === "login" ? "Accedi" : "Crea account"}
-                  <ArrowRight />
+                  <ArrowRight aria-hidden="true" />
                 </Button>
               </form>
 
