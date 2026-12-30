@@ -74,12 +74,12 @@ function Index() {
       {/* Annunci in primo piano */}
       <section id="annunci" className="scroll-mt-24 bg-[#f9e9bd] py-20 md:py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="flex items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="text-3xl font-bold md:text-4xl">
               <span className="mb-3 block font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-green">Opportunità selezionate</span>
               Annunci in primo piano
             </h2>
-
+            <Link to="/annunci-in-primo-piano" className="ml-auto inline-flex shrink-0 items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Vedi tutti gli annunci in primo piano <ArrowRight className="h-4 w-4"/></Link>
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -120,9 +120,7 @@ function Index() {
               </article>
             ))}
           </div>
-          <div className="mt-8 flex justify-center">
-            <Link to="/annunci-in-primo-piano" className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Vedi tutti gli annunci in primo piano <ArrowRight className="h-4 w-4"/></Link>
-          </div>
+
         </div>
       </section>
 
@@ -209,7 +207,10 @@ function Recensioni() {
             <h2 className="text-3xl font-bold md:text-4xl">Le vostre recensioni</h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">Racconta la tua esperienza con SEMI. Le recensioni vengono pubblicate subito dopo l’invio.</p>
           </div>
-          <Button className="rounded-full" onClick={() => setAperto(v => !v)}>{aperto ? "Chiudi" : "Scrivi una recensione"}</Button>
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-3">
+            <Button className="rounded-full" onClick={() => setAperto(v => !v)}>{aperto ? "Chiudi" : "Scrivi una recensione"}</Button>
+            <Link to="/recensioni" className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Leggi tutte le recensioni <ArrowRight className="h-4 w-4"/></Link>
+          </div>
         </div>
         {messaggio && <p role="status" className="mt-5 rounded-xl border border-border p-4 text-sm">{messaggio}</p>}
         {aperto && (
@@ -234,9 +235,7 @@ function Recensioni() {
             <div className="mt-6 border-t border-border pt-4"><p className="font-semibold">{r.nome}</p><p className="text-xs text-muted-foreground">{r.ruolo === "servizio" ? "Servizio educativo" : "Educatore / operatore"}</p></div>
           </article>)}
         </div>
-        <div className="mt-8 flex justify-center">
-          <Link to="/recensioni" className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10">Leggi tutte le recensioni <ArrowRight className="h-4 w-4"/></Link>
-        </div>
+
       </div>
     </section>
   );
