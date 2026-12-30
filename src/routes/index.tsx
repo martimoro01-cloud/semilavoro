@@ -9,7 +9,8 @@ import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
 import { contactPhotoArt } from "@/assets/contact-photo";
 import { educationPhotoArt } from "@/assets/education-photo";
-import { Megaphone, Search, MapPin, Clock, ArrowRight, Mail, Star } from "lucide-react";
+import { megaphoneIllustration, searchIllustration } from "@/assets/hero-cta-icons";
+import { MapPin, Clock, ArrowRight, Mail, Star } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,21 +49,21 @@ function Index() {
             Il punto d'incontro tra chi lavora nell'educazione<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="relative z-20 mx-auto mt-12 grid w-full max-w-[41rem] md:mt-16 grid-cols-2 items-center gap-x-3 sm:gap-x-5">
+          <div className="relative z-20 mx-auto mt-12 grid w-full max-w-[23rem] grid-cols-1 items-center gap-3 sm:max-w-[46rem] sm:grid-cols-2 sm:gap-5 md:mt-16">
             {([
-              { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: Megaphone },
-              { to: "/trova-lavoro", label: "Trova lavoro", icon: Search },
-            ] as const).map(({ to, label, icon: Icon }) => (
+              { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: megaphoneIllustration },
+              { to: "/trova-lavoro", label: "Trova lavoro", icon: searchIllustration },
+            ] as const).map(({ to, label, icon }) => (
               <Link
                 key={to}
                 to={to}
-                className={`group flex h-[112px] w-full min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary px-2 text-center font-sans text-lg font-bold leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#53634d] sm:grid sm:grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] sm:gap-2 sm:px-4 sm:text-left sm:text-xl lg:grid-cols-[2.5rem_minmax(0,1fr)_1.25rem] lg:gap-2 lg:px-3 xl:grid-cols-[3.25rem_minmax(0,1fr)_1.5rem] xl:gap-3 xl:px-5 ${to === "/pubblica-annuncio" ? "order-1" : "order-2"}`}
+                className="group grid h-[84px] w-full min-w-0 grid-cols-[2.5rem_minmax(0,1fr)_1.25rem] items-center gap-2 rounded-2xl border border-primary/20 bg-primary px-3 text-left font-sans text-base font-normal leading-tight text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#53634d] sm:h-[100px] sm:px-3 lg:grid-cols-[3.25rem_minmax(0,1fr)_1.25rem] lg:gap-3 lg:px-5 lg:text-xl"
               >
-                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center sm:size-11 xl:size-14">
-                  <Icon className="size-9 xl:size-11" strokeWidth={1.65} />
+                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center lg:size-[3.25rem]">
+                  <img src={icon} alt="" width={128} height={128} className="size-10 object-contain lg:size-[3.25rem]" />
                 </span>
-                <span className="min-w-0">{label}</span>
-                <span aria-hidden="true" className="hidden size-5 place-items-center transition-transform group-hover:translate-x-1 sm:grid">
+                <span className="min-w-0 whitespace-nowrap">{label}</span>
+                <span aria-hidden="true" className="grid size-5 place-items-center transition-transform group-hover:translate-x-1">
                   <ArrowRight className="size-5" strokeWidth={1.75} />
                 </span>
               </Link>
