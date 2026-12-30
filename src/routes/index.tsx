@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { Button } from "@/components/ui/button";
 import { contactPhotoArt } from "@/assets/contact-photo";
+import { educationPhotoArt } from "@/assets/education-photo";
 import { Megaphone, Search, MapPin, Clock, ArrowRight, Mail, Star } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -39,18 +40,15 @@ function Index() {
   return (
     <SiteLayout>
       {/* Hero — editorial composition */}
-      <section className="relative isolate overflow-hidden bg-[#f9e9bd]">
-        {/* Motivo grafico astratto: archi e trame, anziché illustrazioni botaniche */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -left-48 top-12 h-[540px] w-[540px] rounded-full border-[70px] border-[#B8D7A8]/40" />
-          <div className="absolute -right-56 -top-48 h-[680px] w-[680px] rounded-full border-[90px] border-[#E3AD57]/[0.16]" />
-        </div>
-        <div className="relative mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-start px-6 pt-[clamp(3.5rem,12svh,7rem)] pb-16 text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
-          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(2rem,4vw,3.55rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-[#53634d]">
+      <section className="relative isolate overflow-hidden bg-[#353e32]">
+        <img src={educationPhotoArt} alt="" aria-hidden="true" fetchPriority="high" decoding="async" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#181d17]/60" />
+        <div className="relative mx-auto flex min-h-[calc(100svh-5.3125rem)] w-full max-w-7xl flex-col items-center justify-center px-6 py-16 text-center sm:px-10 lg:min-h-[calc(100svh-6rem)]">
+          <h1 className="relative z-10 mx-auto max-w-6xl text-[clamp(2rem,4vw,3.55rem)] font-semibold leading-[1.13] tracking-[-0.045em] text-white drop-shadow-sm">
             Il punto d'incontro tra chi lavora nell'educazione<br className="hidden lg:block" />{" "}
             e chi sta cercando proprio te
           </h1>
-          <div className="relative z-20 mx-auto mt-16 grid w-full max-w-[41rem] md:mt-20 grid-cols-2 items-center gap-x-3 sm:gap-x-5">
+          <div className="relative z-20 mx-auto mt-12 grid w-full max-w-[41rem] md:mt-16 grid-cols-2 items-center gap-x-3 sm:gap-x-5">
             {([
               { to: "/pubblica-annuncio", label: "Pubblica annuncio", icon: Megaphone },
               { to: "/trova-lavoro", label: "Trova lavoro", icon: Search },
